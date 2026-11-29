@@ -176,4 +176,4 @@ body.plus-active .lg-plus-reactive,
     rgba(255, 255, 255, calc(0.14 + var(--lg-pull) * 0.16)) 46%,
     rgba(255, 255, 255, calc(0.38 + var(--lg-pull) * 0.32)) 100%
   );
-} 
+}  
