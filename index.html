@@ -1110,6 +1110,22 @@
             background: rgba(45, 28, 12, 0.48);
         }
 
+        .beta-report-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: grab;
+        }
+
         @media (hover: hover) and (pointer: fine) {
             .logo:hover { background: rgba(25, 42, 82, 0.45); }
             nav a:hover { color: #ffffff; }
@@ -1134,6 +1150,10 @@
             .footer-left a:hover { opacity: 0.8; }
             .footer-sub-btn:hover {
                 background: rgba(58, 34, 12, 0.58);
+                color: #ffffff;
+            }
+            .beta-report-btn:hover {
+                background: rgba(59, 130, 246, 0.38);
                 color: #ffffff;
             }
             .modal-close:hover { background: rgba(255, 255, 255, 0.22); }
@@ -1391,7 +1411,7 @@
             color: var(--text-secondary);
             font-size: 0.96rem;
             line-height: 1.6;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .beta-text b {
@@ -1934,8 +1954,8 @@
         };
 
         const GIFT_CODES = [
-            { code: 'S2LKO7M$0QMIM81KD9', isWork: false, days: 30 },
-            { code: 'BDGIFT2KD9DM4L2BTK', isWork: false, days: 36 }
+            { code: 'S2LKO7M$0QMIM81KD9', isWork: false, days: 30, is_add_days: false },
+            { code: 'BDGIFT2KD9DM4L2BTK', isWork: false, days: 36, is_add_days: false }
         ];
 
         const WHEEL_SEGMENTS = [
@@ -1950,7 +1970,7 @@
         const TG_DM_URL = 'https://t.me/DanyNet?direct';
         const NY_CLAIMED_KEY = 'dany_ny2027_claimed';
         const PLUS_HISTORY_KEY = 'dany_plus_history';
-        const PLUS_HISTORY_VER_KEY = 'dany_plus_history_v2';
+        const PLUS_HISTORY_VER_KEY = 'dany_plus_history_v3';
 
         let showingAllPublications = false;
         const visibleLimit = 3;
@@ -1967,11 +1987,12 @@
         let lastClaimBtnText = '';
         let wheelAngle = 0;
         let isWheelSpinning = false;
+        let isActivatingGift = false;
         let isEventInView = false;
 
         function bindModalPullables() {
             GlisseGlass.refresh(document.getElementById('modalOverlay'));
-            document.querySelectorAll('#modalContent .gold-btn, #modalContent .ghost-btn').forEach((btn) => {
+            document.querySelectorAll('#modalContent .gold-btn, #modalContent .ghost-btn, #modalContent .beta-report-btn').forEach((btn) => {
                 btn.classList.add('lg-surface');
                 if (!btn.dataset.lg) {
                     btn.dataset.lg = 'button';
@@ -2023,29 +2044,33 @@
             let list = readRawHistory();
             let dirty = false;
 
+            const currentCode = localStorage.getItem('dany_plus_code');
+            if (currentCode && currentCode !== 'NY2027_WHEEL') {
+                localStorage.setItem('dany_plus_used_' + currentCode, '1');
+            }
+
             if (!localStorage.getItem(PLUS_HISTORY_KEY)) {
-                const code = localStorage.getItem('dany_plus_code');
                 const expiryStr = localStorage.getItem('dany_plus_expiry');
-                if (code && expiryStr) {
+                if (currentCode && expiryStr) {
                     const expiry = parseInt(expiryStr, 10);
                     if (!Number.isNaN(expiry)) {
-                        const isEventCode = code === 'NY2027_WHEEL';
-                        const matched = GIFT_CODES.find(g => g.code === code);
+                        const isEventCode = currentCode === 'NY2027_WHEEL';
+                        const matched = GIFT_CODES.find(g => g.code === currentCode);
                         const days = matched ? matched.days : Math.max(1, Math.round((expiry - now) / 86400000));
                         const rawStart = expiry - days * 86400000;
                         const activatedAt = rawStart > now ? now : rawStart;
-                        let bonusDays = 0;
+                        const extensions = [];
                         if (!isEventCode && localStorage.getItem(NY_CLAIMED_KEY) === '1' && matched) {
                             const spanDays = Math.round((expiry - activatedAt) / 86400000);
                             const diffBonus = spanDays - matched.days;
                             if ([3, 5, 7, 10, 14].includes(diffBonus)) {
-                                bonusDays = diffBonus;
+                                extensions.push({ source: 'Событие', days: diffBonus });
                             }
                         }
                         list = [{
                             method: isEventCode ? 'Событие' : 'Подарочный код',
                             days: days,
-                            bonusDays: bonusDays,
+                            extensions: extensions,
                             activatedAt: activatedAt,
                             expiresAt: expiry
                         }];
@@ -2067,10 +2092,14 @@
                         Math.abs(x.expiresAt - item.expiresAt) < 15000
                     );
                     if (!dup) {
+                        const exts = Array.isArray(item.extensions) ? [...item.extensions] : [];
+                        if (exts.length === 0 && item.bonusDays > 0) {
+                            exts.push({ source: 'Событие', days: item.bonusDays });
+                        }
                         deduped.push({
                             method: item.method,
                             days: item.days,
-                            bonusDays: item.bonusDays || 0,
+                            extensions: exts,
                             activatedAt: act,
                             expiresAt: item.expiresAt,
                             extendedFrom: item.extendedFrom || null
@@ -2092,7 +2121,7 @@
                             : true
                     );
                     if (target) {
-                        target.bonusDays = (target.bonusDays || 0) + ev.days;
+                        target.extensions.push({ source: 'Событие', days: ev.days });
                         target.expiresAt = Math.max(target.expiresAt, ev.expiresAt);
                     } else {
                         merged.push(ev);
@@ -2100,11 +2129,11 @@
                 }
 
                 for (const m of merged) {
-                    if (m.method === 'Подарочный код' && (m.bonusDays || 0) === 0 && localStorage.getItem(NY_CLAIMED_KEY) === '1') {
+                    if (m.method === 'Подарочный код' && m.extensions.length === 0 && localStorage.getItem(NY_CLAIMED_KEY) === '1') {
                         const spanDays = Math.round((m.expiresAt - m.activatedAt) / 86400000);
                         const diffBonus = spanDays - m.days;
                         if ([3, 5, 7, 10, 14].includes(diffBonus)) {
-                            m.bonusDays = diffBonus;
+                            m.extensions.push({ source: 'Событие', days: diffBonus });
                         }
                     }
                 }
@@ -2324,6 +2353,10 @@
                 <p class="beta-text">
                     <b>Beta</b> - это бета-функция, которая видна только для пользователей с подпиской Плюс и находится на стадии разработки.
                 </p>
+                <p class="beta-text">
+                    Нашли баг? Вы можете сообщить о нем по кнопке ниже
+                </p>
+                <a href="${TG_DM_URL}" target="_blank" rel="noopener noreferrer" class="beta-report-btn">Сообщить о баге</a>
                 <button class="ghost-btn" onclick="closeModal()">Понятно</button>
             `;
             document.getElementById('modalScroll').scrollTop = 0;
@@ -2421,7 +2454,8 @@
             if (current) {
                 const activeEntry = list.find((it) => it && typeof it.expiresAt === 'number' && now < it.expiresAt);
                 if (activeEntry) {
-                    activeEntry.bonusDays = (activeEntry.bonusDays || 0) + days;
+                    if (!Array.isArray(activeEntry.extensions)) activeEntry.extensions = [];
+                    activeEntry.extensions.push({ source: 'Событие', days: days });
                     activeEntry.expiresAt = nextExpiry;
                 } else {
                     const matched = GIFT_CODES.find((g) => g.code === current.code);
@@ -2429,7 +2463,7 @@
                     list.unshift({
                         method: 'Подарочный код',
                         days: baseDays,
-                        bonusDays: days,
+                        extensions: [{ source: 'Событие', days: days }],
                         activatedAt: now,
                         expiresAt: nextExpiry
                     });
@@ -2438,7 +2472,7 @@
                 list.unshift({
                     method: 'Событие',
                     days: days,
-                    bonusDays: 0,
+                    extensions: [],
                     activatedAt: now,
                     expiresAt: nextExpiry
                 });
@@ -2587,6 +2621,26 @@
             return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()} года в ${hh}:${mm}`;
         }
 
+        function formatHistoryDuration(item) {
+            const exts = Array.isArray(item.extensions) ? item.extensions : [];
+            if (exts.length > 0) {
+                const parts = [item.days, ...exts.map((e) => e.days)];
+                const lastDays = parts[parts.length - 1];
+                const dayWord = pluralRu(lastDays, ['день', 'дня', 'дней']);
+                const hasEvent = exts.some((e) => e.source === 'Событие');
+                const hasCode = exts.some((e) => e.source === 'Подарочный код');
+                let note = '';
+                if (hasEvent && hasCode) note = ' (продлено: код и событие)';
+                else if (hasEvent) note = ' (прибавлено с события)';
+                else if (hasCode) note = ' (продлено кодом)';
+                return `${parts.join('+')} ${dayWord}${note}`;
+            }
+            if (item.bonusDays > 0) {
+                return `${item.days}+${item.bonusDays} ${pluralRu(item.bonusDays, ['день', 'дня', 'дней'])} (прибавлено с события)`;
+            }
+            return `${item.days} ${pluralRu(item.days, ['день', 'дня', 'дней'])}`;
+        }
+
         function openHistoryModal() {
             const overlay = document.getElementById('historyModalOverlay');
             const content = document.getElementById('historyModalContent');
@@ -2603,10 +2657,7 @@
                 const itemsHtml = history.map((item) => {
                     const isActiveItem = now < item.expiresAt;
                     const endLabel = isActiveItem ? 'Действует до' : 'Закончилась';
-                    const bonus = item.bonusDays || 0;
-                    const durationLabel = bonus > 0
-                        ? `${item.days}+${bonus} ${pluralRu(bonus, ['день', 'дня', 'дней'])} (прибавлено с события)`
-                        : `${item.days} ${pluralRu(item.days, ['день', 'дня', 'дней'])}`;
+                    const durationLabel = formatHistoryDuration(item);
                     return `
                         <div class="history-item ${isActiveItem ? 'is-active' : ''}">
                             <div class="history-top">
@@ -2775,7 +2826,12 @@
             return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()} года`;
         }
 
+        function isCodeUsed(code) {
+            return localStorage.getItem('dany_plus_used_' + code) === '1' || localStorage.getItem('dany_plus_code') === code;
+        }
+
         function activateGiftCode(code) {
+            if (isActivatingGift) return;
             const entry = GIFT_CODES.find(g => g.code === code);
             if (!entry) {
                 showGiftError('Этот подарочный код недействителен.');
@@ -2785,19 +2841,20 @@
                 showGiftError('У этой подарочной ссылки закончились активации или она временно недействительна.');
                 return;
             }
+            if (isCodeUsed(code)) {
+                showGiftError('Вы уже активировали этот подарочный код. Подарочные ссылки одноразовые.');
+                return;
+            }
             const current = getPlusStatus();
-            if (current) {
+            if (current && !entry.is_add_days) {
                 showAlreadyActive(current.expiry);
                 return;
             }
-            if (localStorage.getItem('dany_plus_used_' + code) === '1') {
-                showGiftError('Этот подарочный код уже был активирован.');
-                return;
-            }
-            showActivationLoading(code, entry.days);
+            isActivatingGift = true;
+            showActivationLoading(code, entry.days, Boolean(entry.is_add_days));
         }
 
-        function showActivationLoading(code, days) {
+        function showActivationLoading(code, days, canExtend) {
             const modal = document.getElementById('modal');
             const content = document.getElementById('modalContent');
             modal.classList.add('plus-theme');
@@ -2811,34 +2868,70 @@
             `;
             document.getElementById('modalScroll').scrollTop = 0;
             bindModalPullables();
-            setTimeout(() => completeActivation(code, days), 1800);
+            setTimeout(() => completeActivation(code, days, canExtend), 1800);
         }
 
-        function completeActivation(code, days) {
+        function completeActivation(code, days, canExtend) {
+            isActivatingGift = false;
+            if (isCodeUsed(code)) {
+                showGiftError('Вы уже активировали этот подарочный код. Подарочные ссылки одноразовые.');
+                return;
+            }
+            const current = getPlusStatus();
+            if (current && !canExtend) {
+                showAlreadyActive(current.expiry);
+                return;
+            }
+
             const now = Date.now();
-            const expiry = now + days * 24 * 60 * 60 * 1000;
+            const wasExtended = Boolean(current && canExtend);
+            const baseTime = wasExtended ? Math.max(now, current.expiry) : now;
+            const expiry = baseTime + days * 24 * 60 * 60 * 1000;
+
             const list = readRawHistory();
-            list.unshift({
-                method: 'Подарочный код',
-                days: days,
-                bonusDays: 0,
-                activatedAt: now,
-                expiresAt: expiry
-            });
+            if (wasExtended) {
+                const activeEntry = list.find((it) => it && typeof it.expiresAt === 'number' && now < it.expiresAt);
+                if (activeEntry) {
+                    if (!Array.isArray(activeEntry.extensions)) activeEntry.extensions = [];
+                    activeEntry.extensions.push({ source: 'Подарочный код', days: days });
+                    activeEntry.expiresAt = expiry;
+                } else {
+                    const matchedPrev = GIFT_CODES.find((g) => g.code === current.code);
+                    const baseDays = matchedPrev ? matchedPrev.days : Math.max(1, Math.round((current.expiry - now) / 86400000));
+                    list.unshift({
+                        method: 'Подарочный код',
+                        days: baseDays,
+                        extensions: [{ source: 'Подарочный код', days: days }],
+                        activatedAt: now,
+                        expiresAt: expiry
+                    });
+                }
+            } else {
+                list.unshift({
+                    method: 'Подарочный код',
+                    days: days,
+                    extensions: [],
+                    activatedAt: now,
+                    expiresAt: expiry
+                });
+            }
             saveHistory(list);
 
-            localStorage.setItem('dany_plus_code', code);
+            if (!current) {
+                localStorage.setItem('dany_plus_code', code);
+            }
             localStorage.setItem('dany_plus_expiry', String(expiry));
             localStorage.setItem('dany_plus_used_' + code, '1');
 
             const expiryDate = new Date(expiry);
+            const dayWord = pluralRu(days, ['день', 'дня', 'дней']);
             const modal = document.getElementById('modal');
             const content = document.getElementById('modalContent');
             modal.classList.add('plus-theme');
             content.innerHTML = `
                 <div class="success-check">✓</div>
-                <div class="success-title">Подписка активирована!</div>
-                <div class="success-text">Она продлится до <b>${formatDateRu(expiryDate)}</b>.</div>
+                <div class="success-title">${wasExtended ? 'Подписка продлена!' : 'Подписка активирована!'}</div>
+                <div class="success-text">${wasExtended ? `Добавлено <b>${days} ${dayWord}</b>. Она` : 'Она'} продлится до <b>${formatDateRu(expiryDate)}</b>.</div>
                 <div style="margin-bottom: 16px;">
                     <div class="sub-benefits-title" style="text-align:center; margin-bottom: 10px;">Что вам доступно:</div>
                     <div class="sub-benefit"><span class="sub-benefit-icon">✨</span><span>Значок <b>+</b> рядом с логотипом dany.run.place</span></div>
@@ -2888,7 +2981,7 @@
                 <div class="gift-giver">
                     <div class="gift-icon">✨</div>
                     <div class="gift-title">У вас уже есть активная подписка!</div>
-                    <div class="gift-text">Подписка действует до <b>${formatDateRu(expiryDate)}</b>. Продлить её другим подарочным кодом нельзя - дождитесь окончания текущей.</div>
+                    <div class="gift-text">Подписка действует до <b>${formatDateRu(expiryDate)}</b>. Продлить её этим подарочным кодом нельзя - дождитесь окончания текущей.</div>
                     <button class="ghost-btn" onclick="closeModal()" style="margin-top: 0;">Закрыть</button>
                     <div style="text-align:center; margin-top: 12px; color: var(--text-secondary); font-size: 0.82rem;">
                         Чтобы оформить новую подписку после окончания - нажмите "Подписка" в футере сайта.
@@ -2903,14 +2996,6 @@
             const modal = document.getElementById('modal');
             const content = document.getElementById('modalContent');
             modal.classList.add('plus-theme');
-
-            const current = getPlusStatus();
-            if (current) {
-                showAlreadyActive(current.expiry);
-                document.getElementById('modalOverlay').classList.add('active');
-                bindModalPullables();
-                return;
-            }
 
             const entry = GIFT_CODES.find(g => g.code === code);
             if (!entry) {
@@ -2943,12 +3028,12 @@
                 return;
             }
 
-            if (localStorage.getItem('dany_plus_used_' + code) === '1') {
+            if (isCodeUsed(code)) {
                 content.innerHTML = `
                     <div class="gift-giver">
                         <div class="gift-icon">✓</div>
                         <div class="gift-title">Подарочный код уже активирован</div>
-                        <div class="gift-text">Этот код уже был использован. Подарочные ссылки одноразовые.</div>
+                        <div class="gift-text">Вы уже активировали этот подарочный код. Подарочные ссылки одноразовые.</div>
                         <button class="ghost-btn" onclick="closeModal()" style="margin-top: 0;">Закрыть</button>
                     </div>
                 `;
@@ -2958,15 +3043,26 @@
                 return;
             }
 
+            const current = getPlusStatus();
+            if (current && !entry.is_add_days) {
+                showAlreadyActive(current.expiry);
+                document.getElementById('modalOverlay').classList.add('active');
+                bindModalPullables();
+                return;
+            }
+
+            const dayWord = pluralRu(entry.days, ['день', 'дня', 'дней']);
+            const isExtendMode = Boolean(current && entry.is_add_days);
             content.innerHTML = `
                 <div class="gift-giver">
                     <div class="gift-icon">🎁</div>
-                    <div class="gift-title">Вам подарили подписку Плюс!</div>
+                    <div class="gift-title">${isExtendMode ? 'Продление подписки Плюс!' : 'Вам подарили подписку Плюс!'}</div>
                     <div class="gift-text">
-                        Вам подарили подписку <b>dany.run.place+</b> сроком на <b>${entry.days} дней</b>.<br>
-                        Вы можете активировать её прямо сейчас.
+                        ${isExtendMode
+                            ? `У вас уже есть активная подписка. Вы можете продлить её этим кодом ещё на <b>${entry.days} ${dayWord}</b>.`
+                            : `Вам подарили подписку <b>dany.run.place+</b> сроком на <b>${entry.days} ${dayWord}</b>.<br>Вы можете активировать её прямо сейчас.`}
                     </div>
-                    <button class="gold-btn" onclick="activateGiftCode('${code.replace(/'/g, "\\'")}')">Активировать</button>
+                    <button class="gold-btn" onclick="activateGiftCode('${code.replace(/'/g, "\\'")}')">${isExtendMode ? 'Продлить' : 'Активировать'}</button>
                     <button class="ghost-btn" onclick="closeModal()">Отмена</button>
                 </div>
             `;
@@ -3067,7 +3163,7 @@
         }
 
         function closeModal() {
-            if (isWheelSpinning) return;
+            if (isWheelSpinning || isActivatingGift) return;
             const overlay = document.getElementById('modalOverlay');
             const modal = document.getElementById('modal');
             if (!overlay.classList.contains('active') || overlay.classList.contains('closing')) return;
@@ -3595,4 +3691,4 @@
         init();
     </script>
 </body>
-</html>
+    </html> 
