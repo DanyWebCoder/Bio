@@ -441,9 +441,9 @@
       if (activePointerId !== null) return;
       if (e.pointerType === "mouse") e.preventDefault();
 
-      const items = [...container.querySelectorAll(itemSelector)];
-      if (!items.length) return;
-
+      const items = [...container.querySelectorAll(itemSelector)].filter(
+  (it) => it.offsetWidth > 0 && it.offsetHeight > 0
+);
       const cRect = container.getBoundingClientRect();
       const metrics = items.map((it) => {
         const r = it.getBoundingClientRect();
@@ -576,18 +576,16 @@
 
         if (lifted) {
           container.classList.remove("is-pill-lifted");
+          pillEl.style.left = `${currentTarget.left}px`;
+          pillEl.style.width = `${currentTarget.width}px`;
           updateFilter(pillEl);
           suppressClickUntil = performance.now() + 200;
 
-          if (moved || currentTarget.el !== initialActive) {
-            if (typeof onPick === "function") {
-              onPick(currentTarget.el);
-            }
-          } else {
-            pillEl.style.left = `${currentTarget.left}px`;
-            pillEl.style.width = `${currentTarget.width}px`;
+          if ((moved || currentTarget.el !== initialActive) && typeof onPick === "function") {
+            onPick(currentTarget.el);
           }
         }
+        
 
         window.removeEventListener("touchmove", onTouchMove, { passive: false });
         window.removeEventListener("pointermove", onMove, { passive: false });
@@ -609,4 +607,4 @@
     attachPullable,
     attachPillBar,
   };
-})(window); 
+})(window);  
