@@ -121,11 +121,11 @@
         nav {
             position: relative;
             display: flex;
-            gap: 6px;
+            gap: 4px;
             align-items: center;
             padding: 5px;
             border-radius: 999px;
-            max-width: 95%;
+            max-width: 96%;
             touch-action: none;
             box-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), 0 0 18px rgba(59, 130, 246, 0.10);
         }
@@ -135,7 +135,7 @@
             text-decoration: none;
             font-size: 0.92rem;
             font-weight: 500;
-            padding: 9px 17px;
+            padding: 9px 15px;
             border-radius: 999px;
             position: relative;
             z-index: 4;
@@ -162,7 +162,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 150px 20px 100px;
+            padding: 150px 20px 60px;
             text-align: center;
         }
 
@@ -411,6 +411,640 @@
 
         .social-icon { font-size: 1.45rem; }
 
+        #event {
+            position: relative;
+            max-width: 100%;
+            padding: 100px 20px 140px;
+            margin: 48vh auto 0;
+            overflow: hidden;
+            contain: layout style;
+        }
+
+        .event-snow-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 90%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 90%, transparent 100%);
+        }
+
+        .event-garland {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, 118%);
+            height: 76px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes bulbPulseA {
+            0%, 100% { opacity: 0.42; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes bulbPulseB {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.38; }
+        }
+
+        .g-bulb-a {
+            animation: bulbPulseA 2.8s ease-in-out infinite;
+            will-change: opacity;
+        }
+
+        .g-bulb-b {
+            animation: bulbPulseB 3.4s ease-in-out infinite;
+            will-change: opacity;
+        }
+
+        .event-scenery {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 220px;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .snowdrifts-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+        }
+
+        .xmas-tree-svg {
+            position: absolute;
+            right: max(3%, calc(50% - 490px));
+            bottom: 18px;
+            width: 155px;
+            height: 200px;
+        }
+
+        .xmas-tree-left-svg {
+            position: absolute;
+            left: max(2%, calc(50% - 500px));
+            bottom: 22px;
+            width: 105px;
+            height: 138px;
+            opacity: 0.88;
+        }
+
+        .event-inner {
+            position: relative;
+            z-index: 4;
+            max-width: 920px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .event-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 34px;
+        }
+
+        .event-header .section-title {
+            margin-bottom: 0;
+        }
+
+        .beta-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 15px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 220, 120, 0.24), rgba(255, 140, 0, 0.34));
+            color: #ffd180;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: grab;
+            --lg-rim-b: rgba(255, 204, 0, 0.25);
+            --lg-rim-c: rgba(255, 140, 0, 0.55);
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.22);
+        }
+
+        .event-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .timer-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .timer-grid {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-box {
+            min-width: 82px;
+            padding: 16px 14px;
+            border-radius: 20px;
+            background: rgba(14, 26, 54, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-num {
+            font-size: clamp(1.65rem, 4.5vw, 2.55rem);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: #ffffff;
+        }
+
+        .timer-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .timer-sep {
+            font-size: clamp(1.4rem, 4vw, 2.1rem);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.38);
+            padding-top: 15px;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .timer-caption {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .new-year-banner {
+            display: none;
+            padding: 22px 36px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255, 220, 120, 0.16), rgba(255, 140, 0, 0.18), rgba(59, 130, 246, 0.18));
+            text-align: center;
+        }
+
+        .new-year-banner.is-visible {
+            display: block;
+            animation: modalIn 0.5s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+        }
+
+        .new-year-title {
+            font-size: clamp(1.9rem, 5vw, 2.9rem);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #ffe082 45%, #ff9800 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 22px rgba(255, 165, 30, 0.35);
+        }
+
+        .promo-card {
+            position: relative;
+            width: 100%;
+            max-width: 660px;
+            aspect-ratio: 16 / 9;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62);
+            display: flex;
+            align-items: stretch;
+        }
+
+        .lg-promo-bg {
+            position: absolute !important;
+            inset: 0;
+            border-radius: inherit;
+            z-index: 0 !important;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 82% 28%, rgba(255, 195, 65, 0.44), transparent 48%),
+                radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.34), transparent 52%),
+                radial-gradient(circle at 60% 90%, rgba(168, 85, 247, 0.28), transparent 55%),
+                linear-gradient(125deg, #0d1d44 0%, #162b63 45%, #2b1d4e 78%, #3c2112 100%);
+            --lg-rim-a: rgba(255, 255, 255, 0.65);
+            --lg-rim-b: rgba(147, 197, 253, 0.25);
+            --lg-rim-c: rgba(255, 180, 60, 0.45);
+        }
+
+        .promo-sparkles-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .promo-inner {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            padding: 30px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            text-align: left;
+            transition: filter 0.45s ease;
+        }
+
+        .promo-left {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .promo-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fff3c4 0%, #ffcc00 45%, #ff8c00 100%);
+            color: #090d16;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 16px rgba(255, 160, 20, 0.4);
+        }
+
+        .promo-title {
+            font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .promo-title span {
+            background: linear-gradient(135deg, #ffffff 0%, #ffe082 55%, #ff9800 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .promo-sub {
+            font-size: 0.96rem;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.45;
+        }
+
+        .promo-end-countdown {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 13px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 204, 0, 0.32);
+            color: #ffe082;
+            font-size: 0.84rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .promo-end-countdown.is-visible {
+            display: inline-flex;
+        }
+
+        .promo-action-wrap {
+            margin-top: 4px;
+        }
+
+        .gift-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 175px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 999px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: grab;
+        }
+
+        .gift-action-btn.is-locked {
+            background: rgba(15, 23, 42, 0.55);
+            color: rgba(226, 232, 240, 0.78);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .gift-action-btn.is-claimable {
+            background: linear-gradient(135deg, rgba(255, 245, 205, 0.92) 0%, rgba(255, 204, 0, 0.9) 45%, rgba(255, 140, 0, 0.92) 100%);
+            color: #090d16;
+            box-shadow: 0 10px 28px rgba(255, 140, 0, 0.4);
+        }
+
+        .gift-action-btn.is-claimed {
+            background: rgba(34, 197, 94, 0.22);
+            color: #86efac;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .promo-right {
+            flex: 0 0 auto;
+            position: relative;
+            width: 185px;
+            height: 185px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .promo-gift-glow {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 190, 60, 0.42) 0%, rgba(59, 130, 246, 0.18) 45%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .promo-gift-art {
+            position: relative;
+            z-index: 2;
+            width: 156px;
+            height: 156px;
+            animation: promoFloat 4.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes promoFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+            50% { transform: translate3d(0, -6px, 0) rotate(1.5deg); }
+        }
+
+        .promo-ice-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 9;
+            border-radius: inherit;
+            pointer-events: none;
+            overflow: hidden;
+            transition: opacity 0.55s ease;
+        }
+
+        .promo-ice-frost {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(255, 255, 255, 0.54), transparent 55%),
+                radial-gradient(ellipse at 85% 80%, rgba(186, 230, 253, 0.50), transparent 55%),
+                linear-gradient(135deg, rgba(224, 242, 254, 0.66) 0%, rgba(186, 230, 253, 0.42) 50%, rgba(125, 211, 252, 0.58) 100%);
+            box-shadow:
+                inset 0 0 38px rgba(255, 255, 255, 0.72),
+                inset 0 -14px 36px rgba(56, 189, 248, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.78);
+        }
+
+        .promo-ice-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ice-stage-5 .promo-ice-layer { opacity: 0.94; }
+        .ice-stage-5 .promo-inner { filter: blur(5.5px); }
+        .ice-stage-5 .ice-cracks { opacity: 0; }
+        .ice-stage-5 .ice-icicles { opacity: 1; }
+
+        .ice-stage-4 .promo-ice-layer { opacity: 0.78; }
+        .ice-stage-4 .promo-inner { filter: blur(3.5px); }
+        .ice-stage-4 .ice-cracks { opacity: 0.35; }
+        .ice-stage-4 .ice-icicles { opacity: 0.85; }
+
+        .ice-stage-3 .promo-ice-layer { opacity: 0.58; }
+        .ice-stage-3 .promo-inner { filter: blur(2px); }
+        .ice-stage-3 .ice-cracks { opacity: 0.75; }
+        .ice-stage-3 .ice-icicles { opacity: 0.55; }
+
+        .ice-stage-2 .promo-ice-layer { opacity: 0.38; }
+        .ice-stage-2 .promo-inner { filter: blur(0.8px); }
+        .ice-stage-2 .ice-cracks { opacity: 1; }
+        .ice-stage-2 .ice-icicles { opacity: 0.25; }
+
+        .ice-stage-1 .promo-ice-layer { opacity: 0.20; }
+        .ice-stage-1 .promo-inner { filter: none; }
+        .ice-stage-1 .ice-cracks { opacity: 0.9; }
+        .ice-stage-1 .ice-icicles { opacity: 0.08; }
+
+        .ice-stage-0 .promo-ice-layer { opacity: 0; display: none; }
+        .ice-stage-0 .promo-inner { filter: none; }
+
+        .wheel-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 4px 0 6px;
+        }
+
+        .wheel-stage {
+            position: relative;
+            width: 268px;
+            height: 268px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            width: 26px;
+            height: 30px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+        }
+
+        #wheelCanvas {
+            width: 268px;
+            height: 268px;
+            border-radius: 50%;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(255, 255, 255, 0.24);
+        }
+
+        .wheel-result {
+            display: none;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.14), rgba(255, 140, 0, 0.16));
+            border: 1px solid rgba(255, 165, 30, 0.38);
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .wheel-result.is-shown {
+            display: block;
+            animation: modalIn 0.35s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+        }
+
+        .wheel-actions {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .wheel-secondary-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .wheel-secondary-row .ghost-btn {
+            margin-top: 0;
+        }
+
+        .odds-overlay,
+        .history-overlay {
+            z-index: 2500;
+            background: rgba(4, 7, 15, 0.72);
+        }
+
+        .odds-list,
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .odds-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.92rem;
+        }
+
+        .odds-row.is-legendary {
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.10), rgba(255, 140, 0, 0.12));
+            border-color: rgba(255, 165, 30, 0.34);
+        }
+
+        .odds-days { font-weight: 700; color: var(--text-primary); }
+        .odds-chance { font-size: 0.84rem; color: var(--text-secondary); text-align: right; }
+        .odds-row.is-legendary .odds-chance { color: #ffd180; font-weight: 600; }
+
+        .history-item {
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item.is-active {
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.08), rgba(255, 140, 0, 0.08));
+            border-color: rgba(255, 165, 30, 0.30);
+        }
+
+        .history-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .history-method {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .history-status {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.14);
+            color: var(--text-secondary);
+        }
+
+        .history-item.is-active .history-status {
+            background: rgba(52, 211, 153, 0.18);
+            color: #6ee7b7;
+        }
+
+        .history-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .history-meta b {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .history-empty {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+
         footer {
             position: relative;
             z-index: 1;
@@ -425,10 +1059,7 @@
             gap: 16px;
         }
 
-        .footer-left {
-            padding-top: 2px;
-        }
-
+        .footer-left { padding-top: 2px; }
         .footer-left a { color: var(--accent); text-decoration: none; font-weight: 600; transition: opacity 0.25s ease; }
 
         .footer-right {
@@ -519,6 +1150,11 @@
             padding: 20px;
         }
 
+        .modal-overlay.odds-overlay,
+        .modal-overlay.history-overlay {
+            z-index: 2500;
+        }
+
         .modal-overlay.active {
             display: flex;
             animation: overlayIn 0.25s ease both;
@@ -564,6 +1200,11 @@
             position: relative;
             display: flex;
             flex-direction: column;
+        }
+
+        .modal-odds,
+        .modal-history {
+            max-width: 450px;
         }
 
         .lg-modal-bg {
@@ -728,6 +1369,11 @@
             gap: 10px;
         }
 
+        .gold-btn:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
         .ghost-btn {
             width: 100%;
             padding: 12px;
@@ -739,6 +1385,17 @@
             font-size: 0.94rem;
             cursor: grab;
             margin-top: 12px;
+        }
+
+        .beta-text {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .beta-text b {
+            color: var(--text-primary);
         }
 
         .gift-giver { text-align: center; padding: 16px 8px; }
@@ -825,27 +1482,71 @@
             }
 
             nav {
-                padding: 5px;
-                gap: 4px;
+                padding: 4px;
+                gap: 2px;
                 width: fit-content;
                 margin: 0 auto;
                 max-width: 98%;
             }
 
             nav a {
-                padding: 7px 12px;
-                font-size: 0.8rem;
+                padding: 7px 10px;
+                font-size: 0.76rem;
             }
 
             .nav-indicator {
-                top: 5px;
-                bottom: 5px;
+                top: 4px;
+                bottom: 4px;
             }
 
             section { scroll-margin-top: 60px; }
 
+            #event {
+                padding: 90px 14px 135px;
+                margin-top: 46vh;
+            }
+
             .publications-grid, .social-grid { grid-template-columns: 1fr; }
             .publications-container, .contact-container { padding: 20px; }
+
+            .timer-grid { gap: 5px; }
+            .timer-box { min-width: 58px; padding: 12px 8px; border-radius: 15px; }
+            .timer-sep { padding-top: 11px; }
+            .timer-label { font-size: 0.72rem; }
+
+            .promo-card {
+                aspect-ratio: auto;
+                min-height: 215px;
+            }
+
+            .promo-inner {
+                padding: 22px 20px;
+                gap: 14px;
+            }
+
+            .promo-right {
+                width: 108px;
+                height: 108px;
+            }
+
+            .promo-gift-art {
+                width: 94px;
+                height: 94px;
+            }
+
+            .xmas-tree-svg {
+                right: 10px;
+                bottom: 14px;
+                width: 106px;
+                height: 138px;
+            }
+
+            .xmas-tree-left-svg {
+                left: 6px;
+                bottom: 16px;
+                width: 74px;
+                height: 98px;
+            }
 
             footer {
                 flex-direction: column;
@@ -879,6 +1580,7 @@
             <a href="#home" class="nav-link active" data-section="about">Главная</a>
             <a href="#publications" class="nav-link" data-section="publications">Публикации</a>
             <a href="#contact" class="nav-link" data-section="contact">Связь</a>
+            <a href="#event" class="nav-link" id="navEventLink" data-section="event">Событие</a>
         </nav>
     </header>
 
@@ -916,6 +1618,224 @@
                 <div class="social-grid" id="socialGrid"></div>
             </div>
         </section>
+
+        <section id="event">
+            <canvas class="event-snow-canvas" id="eventSnowCanvas" aria-hidden="true"></canvas>
+
+            <svg class="event-garland" viewBox="0 0 1000 76" fill="none" aria-hidden="true">
+                <path d="M0 10 Q166 56 333 18 Q500 58 666 18 Q833 56 1000 10" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
+                <circle class="g-bulb-a" cx="85" cy="30" r="10" fill="#fbbf24" opacity="0.22"/>
+                <circle class="g-bulb-a" cx="85" cy="30" r="4.2" fill="#fbbf24"/>
+                <circle class="g-bulb-b" cx="170" cy="37" r="10" fill="#60a5fa" opacity="0.22"/>
+                <circle class="g-bulb-b" cx="170" cy="37" r="4.2" fill="#60a5fa"/>
+                <circle class="g-bulb-a" cx="255" cy="30" r="10" fill="#f87171" opacity="0.22"/>
+                <circle class="g-bulb-a" cx="255" cy="30" r="4.2" fill="#f87171"/>
+                <circle class="g-bulb-b" cx="335" cy="19" r="10" fill="#34d399" opacity="0.22"/>
+                <circle class="g-bulb-b" cx="335" cy="19" r="4.2" fill="#34d399"/>
+                <circle class="g-bulb-a" cx="420" cy="34" r="10" fill="#fbbf24" opacity="0.22"/>
+                <circle class="g-bulb-a" cx="420" cy="34" r="4.2" fill="#fbbf24"/>
+                <circle class="g-bulb-b" cx="500" cy="38" r="10" fill="#60a5fa" opacity="0.22"/>
+                <circle class="g-bulb-b" cx="500" cy="38" r="4.2" fill="#60a5fa"/>
+                <circle class="g-bulb-a" cx="580" cy="34" r="10" fill="#f87171" opacity="0.22"/>
+                <circle class="g-bulb-a" cx="580" cy="34" r="4.2" fill="#f87171"/>
+                <circle class="g-bulb-b" cx="665" cy="19" r="10" fill="#34d399" opacity="0.22"/>
+                <circle class="g-bulb-b" cx="665" cy="19" r="4.2" fill="#34d399"/>
+                <circle class="g-bulb-a" cx="748" cy="31" r="10" fill="#fbbf24" opacity="0.22"/>
+                <circle class="g-bulb-a" cx="748" cy="31" r="4.2" fill="#fbbf24"/>
+                <circle class="g-bulb-b" cx="832" cy="37" r="10" fill="#60a5fa" opacity="0.22"/>
+                <circle class="g-bulb-b" cx="832" cy="37" r="4.2" fill="#60a5fa"/>
+                <circle class="g-bulb-a" cx="916" cy="29" r="10" fill="#f87171" opacity="0.22"/>
+                <circle class="g-bulb-a" cx="916" cy="29" r="4.2" fill="#f87171"/>
+            </svg>
+
+            <div class="event-scenery" aria-hidden="true">
+                <svg class="xmas-tree-left-svg" viewBox="0 0 120 160" fill="none">
+                    <ellipse cx="60" cy="153" rx="38" ry="6" fill="rgba(0,0,0,0.45)"/>
+                    <rect x="52" y="132" width="16" height="22" rx="3" fill="#4b2e1b"/>
+                    <polygon points="60,26 22,82 98,82" fill="#0f5132"/>
+                    <polygon points="60,52 14,110 106,110" fill="#146c43"/>
+                    <polygon points="60,78 8,136 112,136" fill="#198754"/>
+                    <path d="M22 82 Q40 88 60 80 Q80 88 98 82" stroke="rgba(224,242,254,0.65)" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M14 110 Q37 116 60 108 Q83 116 106 110" stroke="rgba(224,242,254,0.65)" stroke-width="3.5" stroke-linecap="round"/>
+                    <polygon points="60,8 64,19 76,19 66,26 70,37 60,30 50,37 54,26 44,19 56,19" fill="#fbbf24"/>
+                    <circle cx="48" cy="70" r="3.5" fill="#60a5fa"/>
+                    <circle cx="72" cy="96" r="3.5" fill="#fbbf24"/>
+                    <circle cx="42" cy="118" r="3.5" fill="#f87171"/>
+                    <circle cx="80" cy="122" r="3.5" fill="#60a5fa"/>
+                </svg>
+
+                <svg class="xmas-tree-svg" viewBox="0 0 160 210" fill="none">
+                    <ellipse cx="80" cy="202" rx="52" ry="8" fill="rgba(0,0,0,0.5)"/>
+                    <rect x="69" y="172" width="22" height="30" rx="4" fill="#4b2e1b"/>
+                    <polygon points="80,34 32,98 128,98" fill="#0b4630"/>
+                    <polygon points="80,66 22,136 138,136" fill="#0f5d40"/>
+                    <polygon points="80,100 12,174 148,174" fill="#157347"/>
+                    <path d="M36 96 Q58 104 80 94 Q102 104 124 96" stroke="rgba(224,242,254,0.75)" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M25 135 Q52 143 80 132 Q108 143 135 135" stroke="rgba(224,242,254,0.75)" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M16 172 Q48 180 80 170 Q112 180 144 172" stroke="rgba(224,242,254,0.7)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="80" cy="27" r="22" fill="#ffcc00" opacity="0.22"/>
+                    <polygon points="80,8 85,22 100,22 88,31 92,45 80,36 68,45 72,31 60,22 75,22" fill="#ffcc00"/>
+                    <circle class="g-bulb-a" cx="68" cy="76" r="4.5" fill="#f87171"/>
+                    <circle class="g-bulb-b" cx="94" cy="84" r="4.5" fill="#60a5fa"/>
+                    <circle class="g-bulb-b" cx="56" cy="116" r="4.5" fill="#fbbf24"/>
+                    <circle class="g-bulb-a" cx="104" cy="120" r="4.5" fill="#34d399"/>
+                    <circle class="g-bulb-a" cx="78" cy="148" r="4.5" fill="#60a5fa"/>
+                    <circle class="g-bulb-b" cx="44" cy="156" r="4.5" fill="#fbbf24"/>
+                    <circle class="g-bulb-a" cx="116" cy="158" r="4.5" fill="#f87171"/>
+                </svg>
+
+                <svg class="snowdrifts-svg" viewBox="0 0 1440 150" preserveAspectRatio="none">
+                    <path d="M0,96 Q240,34 520,86 T1040,74 T1440,84 L1440,150 L0,150 Z" fill="rgba(186,230,253,0.12)"/>
+                    <path d="M0,112 Q320,58 680,104 T1440,94 L1440,150 L0,150 Z" fill="rgba(224,242,254,0.16)"/>
+                    <path d="M0,126 Q420,90 880,120 T1440,112 L1440,150 L0,150 Z" fill="rgba(240,249,255,0.22)"/>
+                </svg>
+            </div>
+
+            <div class="event-inner">
+                <div class="event-header reveal">
+                    <h2 class="section-title">Рождественское событие</h2>
+                    <button class="beta-badge-btn lg-surface" id="betaBadgeBtn" data-lg="button" data-lg-radius="999" type="button" onclick="openBetaModal()">
+                        <span>Beta</span>
+                    </button>
+                </div>
+
+                <div class="event-container reveal">
+                    <div class="timer-wrap" id="eventTimerWrap">
+                        <div class="timer-grid">
+                            <div class="timer-unit">
+                                <div class="timer-box lg-surface" data-lg="button" data-lg-radius="20">
+                                    <span class="timer-num" id="cdDays">00</span>
+                                </div>
+                                <span class="timer-label" id="cdDaysLabel">дней</span>
+                            </div>
+                            <span class="timer-sep">:</span>
+                            <div class="timer-unit">
+                                <div class="timer-box lg-surface" data-lg="button" data-lg-radius="20">
+                                    <span class="timer-num" id="cdHours">00</span>
+                                </div>
+                                <span class="timer-label" id="cdHoursLabel">часов</span>
+                            </div>
+                            <span class="timer-sep">:</span>
+                            <div class="timer-unit">
+                                <div class="timer-box lg-surface" data-lg="button" data-lg-radius="20">
+                                    <span class="timer-num" id="cdMins">00</span>
+                                </div>
+                                <span class="timer-label" id="cdMinsLabel">минут</span>
+                            </div>
+                            <span class="timer-sep">:</span>
+                            <div class="timer-unit">
+                                <div class="timer-box lg-surface" data-lg="button" data-lg-radius="20">
+                                    <span class="timer-num" id="cdSecs">00</span>
+                                </div>
+                                <span class="timer-label" id="cdSecsLabel">секунд</span>
+                            </div>
+                        </div>
+                        <p class="timer-caption">осталось до Нового года</p>
+                    </div>
+
+                    <div class="new-year-banner lg-surface" id="newYearBanner" data-lg="card" data-lg-radius="24">
+                        <div class="new-year-title">С НОВЫМ ГОДОМ!</div>
+                    </div>
+
+                    <div class="promo-card ice-stage-5" id="giftCard">
+                        <div class="lg-promo-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
+
+                        <svg class="promo-sparkles-bg" viewBox="0 0 660 371" fill="none" aria-hidden="true">
+                            <circle cx="520" cy="70" r="2.5" fill="#fff7cc" opacity="0.8"/>
+                            <circle cx="590" cy="130" r="2" fill="#bae6fd" opacity="0.7"/>
+                            <circle cx="430" cy="290" r="2.5" fill="#ffe082" opacity="0.75"/>
+                            <circle cx="610" cy="285" r="2" fill="#ffffff" opacity="0.6"/>
+                            <circle cx="120" cy="60" r="2" fill="#93c5fd" opacity="0.65"/>
+                            <path d="M465 55 L468 63 L476 66 L468 69 L465 77 L462 69 L454 66 L462 63 Z" fill="#ffe082" opacity="0.85"/>
+                            <path d="M598 215 L600 221 L606 223 L600 225 L598 231 L596 225 L590 223 L596 221 Z" fill="#ffffff" opacity="0.7"/>
+                        </svg>
+
+                        <div class="promo-inner">
+                            <div class="promo-left">
+                                <span class="promo-tag">Акция</span>
+                                <div class="promo-title">Подписка <span>Плюс</span></div>
+                                <div class="promo-sub">Случайный подарок от 3 до 14 дней в колесе фортуны</div>
+
+                                <div class="promo-end-countdown" id="promoEndCountdown">
+                                    <span>⏳</span>
+                                    <span id="promoEndText">До конца акции осталось: --</span>
+                                </div>
+
+                                <div class="promo-action-wrap">
+                                    <button class="gift-action-btn lg-surface is-locked" id="claimGiftBtn" data-lg="button" data-lg-radius="999" type="button" onclick="openWheelModal()">
+                                        <span id="claimGiftBtnText">Доступно с 1 января</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="promo-right" aria-hidden="true">
+                                <div class="promo-gift-glow"></div>
+                                <svg class="promo-gift-art" viewBox="0 0 140 140" fill="none">
+                                    <ellipse cx="70" cy="128" rx="44" ry="7" fill="rgba(0,0,0,0.42)"/>
+                                    <rect x="20" y="54" width="100" height="68" rx="14" fill="url(#pBoxGrad)" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+                                    <rect x="14" y="38" width="112" height="22" rx="9" fill="url(#pLidGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+                                    <rect x="61" y="38" width="18" height="84" fill="url(#pRibGrad)"/>
+                                    <rect x="20" y="80" width="100" height="14" fill="url(#pRibGrad)" opacity="0.92"/>
+                                    <path d="M70 38 C50 12, 26 24, 42 38 C52 40, 62 39, 70 38 Z" fill="url(#pRibGrad)"/>
+                                    <path d="M70 38 C90 12, 114 24, 98 38 C88 40, 78 39, 70 38 Z" fill="url(#pRibGrad)"/>
+                                    <circle cx="108" cy="34" r="14" fill="url(#pPlusGrad)" stroke="#ffffff" stroke-width="2"/>
+                                    <path d="M108 27 V41 M101 34 H115" stroke="#0b0f1c" stroke-width="3.2" stroke-linecap="round"/>
+                                    <defs>
+                                        <linearGradient id="pBoxGrad" x1="20" y1="54" x2="120" y2="122" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#38bdf8"/>
+                                            <stop offset="55%" stop-color="#2563eb"/>
+                                            <stop offset="100%" stop-color="#4338ca"/>
+                                        </linearGradient>
+                                        <linearGradient id="pLidGrad" x1="14" y1="38" x2="126" y2="60" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#7dd3fc"/>
+                                            <stop offset="100%" stop-color="#3b82f6"/>
+                                        </linearGradient>
+                                        <linearGradient id="pRibGrad" x1="61" y1="18" x2="79" y2="122" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#fff8dc"/>
+                                            <stop offset="45%" stop-color="#ffcc00"/>
+                                            <stop offset="100%" stop-color="#ff8c00"/>
+                                        </linearGradient>
+                                        <linearGradient id="pPlusGrad" x1="94" y1="20" x2="122" y2="48" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#ffffff"/>
+                                            <stop offset="50%" stop-color="#ffcc00"/>
+                                            <stop offset="100%" stop-color="#ff8c00"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="promo-ice-layer" aria-hidden="true">
+                            <div class="promo-ice-frost"></div>
+                            <svg class="promo-ice-svg" viewBox="0 0 660 371" preserveAspectRatio="none" fill="none">
+                                <polygon points="0,0 240,0 90,145 0,95" fill="rgba(255,255,255,0.28)"/>
+                                <polygon points="660,0 440,0 565,135 660,90" fill="rgba(255,255,255,0.22)"/>
+                                <polygon points="0,371 190,371 75,260 0,295" fill="rgba(186,230,253,0.26)"/>
+                                <polygon points="660,371 450,371 575,245 660,285" fill="rgba(224,242,254,0.24)"/>
+                                <g class="ice-icicles" fill="rgba(224,242,254,0.72)">
+                                    <polygon points="36,0 58,0 47,36"/>
+                                    <polygon points="94,0 124,0 109,52"/>
+                                    <polygon points="180,0 206,0 193,30"/>
+                                    <polygon points="270,0 302,0 286,46"/>
+                                    <polygon points="365,0 390,0 378,28"/>
+                                    <polygon points="455,0 488,0 471,48"/>
+                                    <polygon points="548,0 574,0 561,34"/>
+                                    <polygon points="606,0 632,0 619,42"/>
+                                </g>
+                                <g class="ice-cracks" stroke="rgba(255,255,255,0.86)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="55,14 130,96 104,164 176,226"/>
+                                    <polyline points="130,96 218,128 282,78"/>
+                                    <polyline points="602,22 522,118 558,196 472,272"/>
+                                    <polyline points="522,118 424,158 378,266"/>
+                                    <polyline points="82,348 164,284 254,328"/>
+                                    <polyline points="310,16 336,104 294,174"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -939,11 +1859,60 @@
         </div>
     </div>
 
+    <div class="modal-overlay odds-overlay" id="oddsModalOverlay" onclick="if(event.target===this) closeOddsModal()">
+        <div class="modal modal-odds plus-theme" id="oddsModal">
+            <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
+            <button class="modal-close lg-surface" id="oddsCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeOddsModal()" aria-label="Закрыть"><span>✕</span></button>
+            <div class="modal-scroll" id="oddsModalScroll">
+                <div id="oddsModalContent">
+                    <h2 class="modal-title">🎯 Шансы выпадения</h2>
+                    <div class="odds-list">
+                        <div class="odds-row is-legendary">
+                            <span class="odds-days">14 дней Плюс</span>
+                            <span class="odds-chance">Самый меньший (4%)</span>
+                        </div>
+                        <div class="odds-row">
+                            <span class="odds-days">10 дней Плюс</span>
+                            <span class="odds-chance">Маленький (9%)</span>
+                        </div>
+                        <div class="odds-row">
+                            <span class="odds-days">7 дней Плюс</span>
+                            <span class="odds-chance">Редкий (17%)</span>
+                        </div>
+                        <div class="odds-row">
+                            <span class="odds-days">5 дней Плюс</span>
+                            <span class="odds-chance">Средний (28%)</span>
+                        </div>
+                        <div class="odds-row">
+                            <span class="odds-days">3 дня Плюс</span>
+                            <span class="odds-chance">Обычный (42%)</span>
+                        </div>
+                    </div>
+                    <button class="ghost-btn" id="oddsDoneBtn" onclick="closeOddsModal()">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay history-overlay" id="historyModalOverlay" onclick="if(event.target===this) closeHistoryModal()">
+        <div class="modal modal-history plus-theme" id="historyModal">
+            <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
+            <button class="modal-close lg-surface" id="historyCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeHistoryModal()" aria-label="Закрыть"><span>✕</span></button>
+            <div class="modal-scroll" id="historyModalScroll">
+                <div id="historyModalContent"></div>
+            </div>
+        </div>
+    </div>
+
     <script src="./asset.js"></script>
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
+
+        const IS_PUBLIC = false;
+        const EVENT_DEBUG_DAYS = null;
+        const EVENT_DEBUG_END_DAYS = null;
 
         const CONFIG = {
             publications: [
@@ -951,7 +1920,7 @@
                 { date: '01-06-2026 19:04', title: 'Выход из бета-версии', excerpt: 'Уважаемые посетители сайта! С 4 мая по 1 июня сайт прошёл через множество изменений и улучшений. Я рад сообщить, что сайт наконец вышел из бета-версии! Спасибо за вашу поддержку.' },
                 { date: '22-08-2026 20:30', title: 'Уважаемые посетители сайта!', excerpt: 'Я выпустил небольшое обновление сайта: Исправил несколько ошибок и Улучшил дизайн.' },
                 { date: '05-09-2026 14:49', title: 'Крупное обновление', excerpt: 'Я выпустил крупное обновление, новая вкладка - событие. Теперь каждую осень (Зиму тоже может быть но это не точно) будут проходить события с призами.' },
-                { date: '19-11-2026 22:55', title: 'Конец осеннего события', excerpt: 'Вот и закончилось осеннее событие, и кстатит интересный факт - никто не забрал не один приз, но в новом обновлении появилась подписка плюс.' },
+                { date: '19-11-2026 22:55', title: 'Конец осеннего события', excerpt: 'Вот и закончилось осеннее событие, и кстатит интересный факт - никто не забрал не один приз, но в новом обновлении появилась подписка плюс.'},
                 { date: '28-11-2026 13:04', title: 'Редизайн сайта', excerpt: 'Я сделал редизайн сайта, а так-же исправил многие ошибки, этот дизайн было довольно трудно сделать но как видите получилось.' }
             ],
             plusPublications: [
@@ -968,15 +1937,36 @@
             { code: 'BDGIFT2KD9DM4L2BTK', isWork: false, days: 36 }
         ];
 
+        const WHEEL_SEGMENTS = [
+            { days: 3, label: '3 дня', weight: 42, colorA: '#1e3a8a', colorB: '#1d4ed8' },
+            { days: 5, label: '5 дней', weight: 28, colorA: '#0f766e', colorB: '#0284c7' },
+            { days: 7, label: '7 дней', weight: 17, colorA: '#4338ca', colorB: '#6366f1' },
+            { days: 10, label: '10 дней', weight: 9, colorA: '#9a3412', colorB: '#ea580c' },
+            { days: 14, label: '14 дней', weight: 4, colorA: '#b45309', colorB: '#f59e0b' }
+        ];
+
         const TG_CHANNEL_URL = 'https://t.me/DanyNet/8';
         const TG_DM_URL = 'https://t.me/DanyNet?direct';
+        const NY_CLAIMED_KEY = 'dany_ny2027_claimed';
+        const PLUS_HISTORY_KEY = 'dany_plus_history';
+        const PLUS_HISTORY_VER_KEY = 'dany_plus_history_v2';
 
         let showingAllPublications = false;
         const visibleLimit = 3;
         let currentActiveSection = 'about';
         let currentPubsTab = 'regular';
         let modalCloseTimer = null;
+        let oddsCloseTimer = null;
+        let historyCloseTimer = null;
         let lastPlusActive = null;
+        let lastCanSeeEvent = null;
+        let lastTimerSecond = -1;
+        let lastIceStageClass = '';
+        let lastClaimBtnClass = '';
+        let lastClaimBtnText = '';
+        let wheelAngle = 0;
+        let isWheelSpinning = false;
+        let isEventInView = false;
 
         function bindModalPullables() {
             GlisseGlass.refresh(document.getElementById('modalOverlay'));
@@ -1010,6 +2000,126 @@
             GlisseGlass.refresh(document.getElementById('modalOverlay'));
         }
 
+        function readRawHistory() {
+            try {
+                const raw = localStorage.getItem(PLUS_HISTORY_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (_) {}
+            return [];
+        }
+
+        function saveHistory(list) {
+            try {
+                localStorage.setItem(PLUS_HISTORY_KEY, JSON.stringify(list));
+            } catch (_) {}
+        }
+
+        function initAndNormalizeHistory() {
+            const now = Date.now();
+            let list = readRawHistory();
+            let dirty = false;
+
+            if (!localStorage.getItem(PLUS_HISTORY_KEY)) {
+                const code = localStorage.getItem('dany_plus_code');
+                const expiryStr = localStorage.getItem('dany_plus_expiry');
+                if (code && expiryStr) {
+                    const expiry = parseInt(expiryStr, 10);
+                    if (!Number.isNaN(expiry)) {
+                        const isEventCode = code === 'NY2027_WHEEL';
+                        const matched = GIFT_CODES.find(g => g.code === code);
+                        const days = matched ? matched.days : Math.max(1, Math.round((expiry - now) / 86400000));
+                        const rawStart = expiry - days * 86400000;
+                        const activatedAt = rawStart > now ? now : rawStart;
+                        let bonusDays = 0;
+                        if (!isEventCode && localStorage.getItem(NY_CLAIMED_KEY) === '1' && matched) {
+                            const spanDays = Math.round((expiry - activatedAt) / 86400000);
+                            const diffBonus = spanDays - matched.days;
+                            if ([3, 5, 7, 10, 14].includes(diffBonus)) {
+                                bonusDays = diffBonus;
+                            }
+                        }
+                        list = [{
+                            method: isEventCode ? 'Событие' : 'Подарочный код',
+                            days: days,
+                            bonusDays: bonusDays,
+                            activatedAt: activatedAt,
+                            expiresAt: expiry
+                        }];
+                        dirty = true;
+                    }
+                }
+            }
+
+            if (localStorage.getItem(PLUS_HISTORY_VER_KEY) !== '1') {
+                const deduped = [];
+                for (let i = 0; i < list.length; i++) {
+                    const item = list[i];
+                    if (!item || typeof item.expiresAt !== 'number') continue;
+                    let act = typeof item.activatedAt === 'number' ? item.activatedAt : now;
+                    if (act > now) act = now;
+                    const dup = deduped.find((x) =>
+                        x.method === item.method &&
+                        x.days === item.days &&
+                        Math.abs(x.expiresAt - item.expiresAt) < 15000
+                    );
+                    if (!dup) {
+                        deduped.push({
+                            method: item.method,
+                            days: item.days,
+                            bonusDays: item.bonusDays || 0,
+                            activatedAt: act,
+                            expiresAt: item.expiresAt,
+                            extendedFrom: item.extendedFrom || null
+                        });
+                    }
+                }
+
+                const merged = [];
+                const eventExts = deduped.filter((x) => x.method === 'Событие' && (x.extendedFrom || x.baseDays));
+                const normals = deduped.filter((x) => !(x.method === 'Событие' && (x.extendedFrom || x.baseDays)));
+
+                for (const base of normals) {
+                    merged.push(base);
+                }
+                for (const ev of eventExts) {
+                    const target = merged.find((m) =>
+                        ev.extendedFrom
+                            ? Math.abs(m.expiresAt - ev.extendedFrom) < 60000 || m.expiresAt <= ev.expiresAt
+                            : true
+                    );
+                    if (target) {
+                        target.bonusDays = (target.bonusDays || 0) + ev.days;
+                        target.expiresAt = Math.max(target.expiresAt, ev.expiresAt);
+                    } else {
+                        merged.push(ev);
+                    }
+                }
+
+                for (const m of merged) {
+                    if (m.method === 'Подарочный код' && (m.bonusDays || 0) === 0 && localStorage.getItem(NY_CLAIMED_KEY) === '1') {
+                        const spanDays = Math.round((m.expiresAt - m.activatedAt) / 86400000);
+                        const diffBonus = spanDays - m.days;
+                        if ([3, 5, 7, 10, 14].includes(diffBonus)) {
+                            m.bonusDays = diffBonus;
+                        }
+                    }
+                }
+
+                list = merged;
+                dirty = true;
+                try {
+                    localStorage.setItem(PLUS_HISTORY_VER_KEY, '1');
+                } catch (_) {}
+            }
+
+            if (dirty) {
+                saveHistory(list);
+            }
+        }
+
         function getPlusStatus() {
             const code = localStorage.getItem('dany_plus_code');
             const expiryStr = localStorage.getItem('dany_plus_expiry');
@@ -1023,9 +2133,15 @@
             return { code: code, expiry: expiry };
         }
 
+        function isEventVisible() {
+            return IS_PUBLIC || Boolean(getPlusStatus());
+        }
+
         function updatePlusUI() {
             const status = getPlusStatus();
             const isActive = Boolean(status);
+            const canSeeEvent = IS_PUBLIC || isActive;
+
             if (isActive) {
                 document.body.classList.add('plus-active');
                 document.getElementById('footerSubLabel').textContent = 'Плюс активен';
@@ -1038,11 +2154,618 @@
                     currentPubsTab = 'regular';
                 }
             }
-            if (lastPlusActive !== isActive) {
+
+            const navEventLink = document.getElementById('navEventLink');
+            const eventSection = document.getElementById('event');
+            const betaBadge = document.getElementById('betaBadgeBtn');
+
+            navEventLink.style.display = canSeeEvent ? '' : 'none';
+            eventSection.style.display = canSeeEvent ? '' : 'none';
+            betaBadge.style.display = IS_PUBLIC ? 'none' : '';
+
+            if (!canSeeEvent && currentActiveSection === 'event') {
+                goToSection('about', false);
+            }
+
+            if (lastPlusActive !== isActive || lastCanSeeEvent !== canSeeEvent) {
                 lastPlusActive = isActive;
+                lastCanSeeEvent = canSeeEvent;
                 renderPublications();
                 updatePubsTabIndicator();
+                updateIndicator(currentActiveSection);
                 GlisseGlass.refresh();
+            }
+        }
+
+        function pluralRu(n, forms) {
+            const n100 = Math.abs(n) % 100;
+            const n10 = n100 % 10;
+            if (n100 >= 11 && n100 <= 19) return forms[2];
+            if (n10 === 1) return forms[0];
+            if (n10 >= 2 && n10 <= 4) return forms[1];
+            return forms[2];
+        }
+
+        function getEventRemainingMs() {
+            if (EVENT_DEBUG_DAYS !== null) {
+                return Math.max(0, EVENT_DEBUG_DAYS * 86400000);
+            }
+            const now = new Date();
+            if (now.getMonth() === 0) {
+                return 0;
+            }
+            const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+            return Math.max(0, target.getTime() - now.getTime());
+        }
+
+        function getPromoEndRemainingMs() {
+            if (EVENT_DEBUG_END_DAYS !== null) {
+                return Math.max(0, EVENT_DEBUG_END_DAYS * 86400000);
+            }
+            const now = new Date();
+            const targetYear = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
+            const endTarget = new Date(targetYear, 0, 18, 23, 59, 59);
+            return Math.max(0, endTarget.getTime() - now.getTime());
+        }
+
+        function hasClaimedNewYearGift() {
+            return localStorage.getItem(NY_CLAIMED_KEY) === '1';
+        }
+
+        function setGiftIceStage(giftCard, stageClass) {
+            if (lastIceStageClass === stageClass) return;
+            giftCard.classList.remove('ice-stage-5', 'ice-stage-4', 'ice-stage-3', 'ice-stage-2', 'ice-stage-1', 'ice-stage-0');
+            giftCard.classList.add(stageClass);
+            lastIceStageClass = stageClass;
+        }
+
+        function setClaimButtonState(btn, textEl, className, text) {
+            if (lastClaimBtnClass !== className) {
+                btn.className = className;
+                lastClaimBtnClass = className;
+            }
+            if (lastClaimBtnText !== text) {
+                textEl.textContent = text;
+                lastClaimBtnText = text;
+            }
+        }
+
+        function updateEventState() {
+            const ms = getEventRemainingMs();
+            const totalSecs = Math.floor(ms / 1000);
+            const timerWrap = document.getElementById('eventTimerWrap');
+            const nyBanner = document.getElementById('newYearBanner');
+            const giftCard = document.getElementById('giftCard');
+            const promoEndBox = document.getElementById('promoEndCountdown');
+            const promoEndText = document.getElementById('promoEndText');
+            const claimBtn = document.getElementById('claimGiftBtn');
+            const claimBtnText = document.getElementById('claimGiftBtnText');
+
+            if (ms <= 0) {
+                if (timerWrap.style.display !== 'none') timerWrap.style.display = 'none';
+                if (!nyBanner.classList.contains('is-visible')) nyBanner.classList.add('is-visible');
+            } else {
+                if (timerWrap.style.display !== 'flex') timerWrap.style.display = 'flex';
+                if (nyBanner.classList.contains('is-visible')) nyBanner.classList.remove('is-visible');
+
+                if (totalSecs !== lastTimerSecond) {
+                    lastTimerSecond = totalSecs;
+                    const days = Math.floor(totalSecs / 86400);
+                    const hours = Math.floor((totalSecs % 86400) / 3600);
+                    const mins = Math.floor((totalSecs % 3600) / 60);
+                    const secs = totalSecs % 60;
+
+                    document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+                    document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+                    document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+                    document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+
+                    document.getElementById('cdDaysLabel').textContent = pluralRu(days, ['день', 'дня', 'дней']);
+                    document.getElementById('cdHoursLabel').textContent = pluralRu(hours, ['час', 'часа', 'часов']);
+                    document.getElementById('cdMinsLabel').textContent = pluralRu(mins, ['минута', 'минуты', 'минут']);
+                    document.getElementById('cdSecsLabel').textContent = pluralRu(secs, ['секунда', 'секунды', 'секунд']);
+                }
+            }
+
+            const daysExact = ms / 86400000;
+
+            if (ms <= 0) {
+                setGiftIceStage(giftCard, 'ice-stage-0');
+                const endMs = getPromoEndRemainingMs();
+
+                if (endMs > 0) {
+                    const eSecs = Math.floor(endMs / 1000);
+                    const eDays = Math.floor(eSecs / 86400);
+                    const eHours = String(Math.floor((eSecs % 86400) / 3600)).padStart(2, '0');
+                    const eMins = String(Math.floor((eSecs % 3600) / 60)).padStart(2, '0');
+                    const eSec = String(eSecs % 60).padStart(2, '0');
+                    const dayWord = pluralRu(eDays, ['день', 'дня', 'дней']);
+                    if (!promoEndBox.classList.contains('is-visible')) promoEndBox.classList.add('is-visible');
+                    promoEndText.textContent = `До конца акции осталось: ${eDays} ${dayWord} ${eHours}:${eMins}:${eSec}`;
+
+                    if (hasClaimedNewYearGift()) {
+                        setClaimButtonState(claimBtn, claimBtnText, 'gift-action-btn lg-surface is-claimed', 'Получено');
+                    } else {
+                        setClaimButtonState(claimBtn, claimBtnText, 'gift-action-btn lg-surface is-claimable', 'Получить');
+                    }
+                } else {
+                    if (!promoEndBox.classList.contains('is-visible')) promoEndBox.classList.add('is-visible');
+                    promoEndText.textContent = 'Акция завершена';
+                    if (hasClaimedNewYearGift()) {
+                        setClaimButtonState(claimBtn, claimBtnText, 'gift-action-btn lg-surface is-claimed', 'Получено');
+                    } else {
+                        setClaimButtonState(claimBtn, claimBtnText, 'gift-action-btn lg-surface is-locked', 'Акция закончилась');
+                    }
+                }
+            } else {
+                if (promoEndBox.classList.contains('is-visible')) promoEndBox.classList.remove('is-visible');
+                setClaimButtonState(claimBtn, claimBtnText, 'gift-action-btn lg-surface is-locked', 'Доступно с 1 января');
+                if (daysExact >= 20) {
+                    setGiftIceStage(giftCard, 'ice-stage-5');
+                } else if (daysExact >= 15) {
+                    setGiftIceStage(giftCard, 'ice-stage-4');
+                } else if (daysExact >= 10) {
+                    setGiftIceStage(giftCard, 'ice-stage-3');
+                } else if (daysExact >= 5) {
+                    setGiftIceStage(giftCard, 'ice-stage-2');
+                } else {
+                    setGiftIceStage(giftCard, 'ice-stage-1');
+                }
+            }
+        }
+
+        function openBetaModal() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            modal.classList.add('plus-theme');
+            content.innerHTML = `
+                <h2 class="modal-title">Что такое Beta?</h2>
+                <p class="beta-text">
+                    <b>Beta</b> - это бета-функция, которая видна только для пользователей с подпиской Плюс и находится на стадии разработки.
+                </p>
+                <button class="ghost-btn" onclick="closeModal()">Понятно</button>
+            `;
+            document.getElementById('modalScroll').scrollTop = 0;
+            document.getElementById('modalOverlay').classList.add('active');
+            bindModalPullables();
+        }
+
+        function drawWheel(angle) {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 268;
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            if (canvas.width !== size * dpr) {
+                canvas.width = size * dpr;
+                canvas.height = size * dpr;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, size, size);
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 6;
+            const n = WHEEL_SEGMENTS.length;
+            const slice = (Math.PI * 2) / n;
+
+            for (let i = 0; i < n; i++) {
+                const seg = WHEEL_SEGMENTS[i];
+                const start = angle + i * slice;
+                const end = start + slice;
+                const mid = start + slice / 2;
+
+                const grad = ctx.createRadialGradient(cx, cy, 18, cx, cy, radius);
+                grad.addColorStop(0, seg.colorA);
+                grad.addColorStop(1, seg.colorB);
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(mid);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+                ctx.fillText(seg.label, radius - 18, 0);
+                ctx.restore();
+            }
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+            const hubGrad = ctx.createLinearGradient(cx - 22, cy - 22, cx + 22, cy + 22);
+            hubGrad.addColorStop(0, '#ffffff');
+            hubGrad.addColorStop(0.5, '#ffcc00');
+            hubGrad.addColorStop(1, '#ff8c00');
+            ctx.fillStyle = hubGrad;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.stroke();
+        }
+
+        function pickWeightedSegmentIndex() {
+            const total = WHEEL_SEGMENTS.reduce((acc, s) => acc + s.weight, 0);
+            let r = Math.random() * total;
+            for (let i = 0; i < WHEEL_SEGMENTS.length; i++) {
+                r -= WHEEL_SEGMENTS[i].weight;
+                if (r <= 0) return i;
+            }
+            return 0;
+        }
+
+        function grantNewYearPlusDays(days) {
+            const now = Date.now();
+            const current = getPlusStatus();
+            const baseTime = current ? Math.max(now, current.expiry) : now;
+            const nextExpiry = baseTime + days * 86400000;
+
+            const list = readRawHistory();
+            if (current) {
+                const activeEntry = list.find((it) => it && typeof it.expiresAt === 'number' && now < it.expiresAt);
+                if (activeEntry) {
+                    activeEntry.bonusDays = (activeEntry.bonusDays || 0) + days;
+                    activeEntry.expiresAt = nextExpiry;
+                } else {
+                    const matched = GIFT_CODES.find((g) => g.code === current.code);
+                    const baseDays = matched ? matched.days : Math.max(1, Math.round((current.expiry - now) / 86400000));
+                    list.unshift({
+                        method: 'Подарочный код',
+                        days: baseDays,
+                        bonusDays: days,
+                        activatedAt: now,
+                        expiresAt: nextExpiry
+                    });
+                }
+            } else {
+                list.unshift({
+                    method: 'Событие',
+                    days: days,
+                    bonusDays: 0,
+                    activatedAt: now,
+                    expiresAt: nextExpiry
+                });
+            }
+            saveHistory(list);
+
+            if (!localStorage.getItem('dany_plus_code')) {
+                localStorage.setItem('dany_plus_code', 'NY2027_WHEEL');
+            }
+            localStorage.setItem('dany_plus_expiry', String(nextExpiry));
+            localStorage.setItem(NY_CLAIMED_KEY, '1');
+            return Boolean(current);
+        }
+
+        function openWheelModal() {
+            if (getEventRemainingMs() > 0 || getPromoEndRemainingMs() <= 0 || hasClaimedNewYearGift()) return;
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            modal.classList.add('plus-theme');
+
+            wheelAngle = -Math.PI / 2 - (Math.PI * 2) / WHEEL_SEGMENTS.length / 2;
+            isWheelSpinning = false;
+
+            content.innerHTML = `
+                <h2 class="modal-title">Новогоднее колесо</h2>
+                <div class="wheel-wrap">
+                    <div class="wheel-stage">
+                        <svg class="wheel-pointer" viewBox="0 0 26 30" fill="none">
+                            <path d="M13 28 L2 6 C0.5 3 2.5 0 6 0 L20 0 C23.5 0 25.5 3 24 6 Z" fill="url(#ptrGrad)" stroke="#ffffff" stroke-width="1.5"/>
+                            <defs>
+                                <linearGradient id="ptrGrad" x1="13" y1="0" x2="13" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fff8dc"/>
+                                    <stop offset="50%" stop-color="#ffcc00"/>
+                                    <stop offset="100%" stop-color="#ff8c00"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <canvas id="wheelCanvas" width="268" height="268"></canvas>
+                    </div>
+                    <div class="wheel-result" id="wheelResult"></div>
+                    <div class="wheel-actions">
+                        <button class="gold-btn" id="spinWheelBtn" onclick="spinWheel()">Прокрутить</button>
+                        <div class="wheel-secondary-row">
+                            <button class="ghost-btn" id="wheelOddsBtn" onclick="openOddsModal()">Шансы</button>
+                            <button class="ghost-btn" id="wheelCloseBtn" onclick="closeModal()">Закрыть</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modalScroll').scrollTop = 0;
+            document.getElementById('modalOverlay').classList.add('active');
+            requestAnimationFrame(() => drawWheel(wheelAngle));
+            bindModalPullables();
+        }
+
+        function spinWheel() {
+            if (isWheelSpinning || hasClaimedNewYearGift()) return;
+            isWheelSpinning = true;
+
+            const spinBtn = document.getElementById('spinWheelBtn');
+            const resultBox = document.getElementById('wheelResult');
+            if (spinBtn) {
+                spinBtn.disabled = true;
+                spinBtn.textContent = 'Крутится...';
+            }
+
+            const winIdx = pickWeightedSegmentIndex();
+            const winSeg = WHEEL_SEGMENTS[winIdx];
+            const wasActiveBefore = grantNewYearPlusDays(winSeg.days);
+            updateEventState();
+
+            const slice = (Math.PI * 2) / WHEEL_SEGMENTS.length;
+            const jitter = (Math.random() - 0.5) * slice * 0.55;
+            const desiredMod = ((-Math.PI / 2 - (winIdx + 0.5) * slice + jitter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const currentMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            const deltaMod = ((desiredMod - currentMod) + Math.PI * 2) % (Math.PI * 2);
+            const startAngle = wheelAngle;
+            const targetAngle = startAngle + Math.PI * 2 * 6 + deltaMod;
+
+            const duration = 4200;
+            const startTime = performance.now();
+
+            function step(now) {
+                const t = Math.min(1, (now - startTime) / duration);
+                const ease = 1 - Math.pow(1 - t, 4.2);
+                wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+                drawWheel(wheelAngle);
+
+                if (t < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    isWheelSpinning = false;
+                    updatePlusUI();
+                    updateEventState();
+                    if (spinBtn) {
+                        spinBtn.style.display = 'none';
+                    }
+                    if (resultBox) {
+                        const verb = wasActiveBefore ? 'продлена ещё на' : 'активирована на';
+                        resultBox.innerHTML = `Поздравляем! Вам выпало <b>${winSeg.label}</b>!<br>Подписка Плюс ${verb} <b>${winSeg.label}</b>.`;
+                        resultBox.classList.add('is-shown');
+                    }
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function openOddsModal() {
+            const overlay = document.getElementById('oddsModalOverlay');
+            clearTimeout(oddsCloseTimer);
+            overlay.classList.remove('closing');
+            document.getElementById('oddsModalScroll').scrollTop = 0;
+            overlay.classList.add('active');
+            GlisseGlass.refresh(overlay);
+            const doneBtn = document.getElementById('oddsDoneBtn');
+            doneBtn.classList.add('lg-surface');
+            doneBtn.dataset.lg = 'button';
+            doneBtn.dataset.lgRadius = '999';
+            GlisseGlass.attachPullable(doneBtn, {
+                holdDelay: 100,
+                maxAnchorShift: 5,
+                maxStretchX: 0.045,
+                maxStretchY: 0.14,
+                baseScale: 1.02
+            });
+            GlisseGlass.refresh(overlay);
+        }
+
+        function closeOddsModal() {
+            const overlay = document.getElementById('oddsModalOverlay');
+            if (!overlay.classList.contains('active') || overlay.classList.contains('closing')) return;
+            clearTimeout(oddsCloseTimer);
+            overlay.classList.remove('active');
+            overlay.classList.add('closing');
+            oddsCloseTimer = setTimeout(() => {
+                overlay.classList.remove('closing');
+            }, 250);
+        }
+
+        function formatDateTimeRu(ts) {
+            const date = new Date(ts);
+            const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+            const hh = String(date.getHours()).padStart(2, '0');
+            const mm = String(date.getMinutes()).padStart(2, '0');
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()} года в ${hh}:${mm}`;
+        }
+
+        function openHistoryModal() {
+            const overlay = document.getElementById('historyModalOverlay');
+            const content = document.getElementById('historyModalContent');
+            clearTimeout(historyCloseTimer);
+            overlay.classList.remove('closing');
+
+            const history = readRawHistory();
+            const now = Date.now();
+
+            let bodyHtml = '';
+            if (history.length === 0) {
+                bodyHtml = `<div class="history-empty">У вас пока нет активаций подписки Плюс.</div>`;
+            } else {
+                const itemsHtml = history.map((item) => {
+                    const isActiveItem = now < item.expiresAt;
+                    const endLabel = isActiveItem ? 'Действует до' : 'Закончилась';
+                    const bonus = item.bonusDays || 0;
+                    const durationLabel = bonus > 0
+                        ? `${item.days}+${bonus} ${pluralRu(bonus, ['день', 'дня', 'дней'])} (прибавлено с события)`
+                        : `${item.days} ${pluralRu(item.days, ['день', 'дня', 'дней'])}`;
+                    return `
+                        <div class="history-item ${isActiveItem ? 'is-active' : ''}">
+                            <div class="history-top">
+                                <span class="history-method">${item.method}</span>
+                                <span class="history-status">${isActiveItem ? 'Активна' : 'Завершена'}</span>
+                            </div>
+                            <div class="history-meta">
+                                <span>Активирована: <b>${formatDateTimeRu(item.activatedAt)}</b></span>
+                                <span>Срок действия: <b>${durationLabel}</b></span>
+                                <span>${endLabel}: <b>${formatDateTimeRu(item.expiresAt)}</b></span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                bodyHtml = `<div class="history-list">${itemsHtml}</div>`;
+            }
+
+            content.innerHTML = `
+                <h2 class="modal-title">История активаций</h2>
+                ${bodyHtml}
+                <button class="ghost-btn" id="historyDoneBtn" onclick="closeHistoryModal()">Закрыть</button>
+            `;
+
+            document.getElementById('historyModalScroll').scrollTop = 0;
+            overlay.classList.add('active');
+            GlisseGlass.refresh(overlay);
+
+            const doneBtn = document.getElementById('historyDoneBtn');
+            doneBtn.classList.add('lg-surface');
+            doneBtn.dataset.lg = 'button';
+            doneBtn.dataset.lgRadius = '999';
+            GlisseGlass.attachPullable(doneBtn, {
+                holdDelay: 100,
+                maxAnchorShift: 5,
+                maxStretchX: 0.045,
+                maxStretchY: 0.14,
+                baseScale: 1.02
+            });
+            GlisseGlass.refresh(overlay);
+        }
+
+        function closeHistoryModal() {
+            const overlay = document.getElementById('historyModalOverlay');
+            if (!overlay.classList.contains('active') || overlay.classList.contains('closing')) return;
+            clearTimeout(historyCloseTimer);
+            overlay.classList.remove('active');
+            overlay.classList.add('closing');
+            historyCloseTimer = setTimeout(() => {
+                overlay.classList.remove('closing');
+            }, 250);
+        }
+
+        function initEventSnow() {
+            const section = document.getElementById('event');
+            const canvas = document.getElementById('eventSnowCanvas');
+            if (!section || !canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W = 0;
+            let H = 0;
+            let dpr = 1;
+            let snowRaf = 0;
+            const buckets = [[], [], []];
+
+            function createFlakes(w, h) {
+                buckets[0].length = 0;
+                buckets[1].length = 0;
+                buckets[2].length = 0;
+                const count = w < 640 ? 34 : 52;
+                for (let i = 0; i < count; i++) {
+                    buckets[i % 3].push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: 1.4 + Math.random() * 2.1,
+                        vy: 0.55 + Math.random() * 0.9,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function resizeSnow() {
+                if (section.style.display === 'none') return;
+                const nw = section.clientWidth;
+                const nh = section.clientHeight;
+                if (nw < 10 || nh < 10) return;
+                if (Math.abs(nw - W) < 2 && Math.abs(nh - H) < 40) return;
+                dpr = Math.min(1.5, window.devicePixelRatio || 1);
+                W = nw;
+                H = nh;
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (buckets[0].length === 0) {
+                    createFlakes(W, H);
+                }
+            }
+
+            function startSnowLoop() {
+                if (!snowRaf && isEventInView && isEventVisible()) {
+                    snowRaf = requestAnimationFrame(tickSnow);
+                }
+            }
+
+            function stopSnowLoop() {
+                if (snowRaf) {
+                    cancelAnimationFrame(snowRaf);
+                    snowRaf = 0;
+                }
+            }
+
+            const snowVisObserver = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    isEventInView = entry.isIntersecting;
+                    if (isEventInView && isEventVisible()) {
+                        resizeSnow();
+                        startSnowLoop();
+                    } else {
+                        stopSnowLoop();
+                    }
+                }
+            }, { threshold: 0 });
+            snowVisObserver.observe(section);
+
+            window.addEventListener('resize', resizeSnow, { passive: true });
+            resizeSnow();
+
+            const bucketColors = [
+                'rgba(224, 242, 254, 0.28)',
+                'rgba(224, 242, 254, 0.48)',
+                'rgba(224, 242, 254, 0.72)'
+            ];
+
+            function tickSnow(t) {
+                snowRaf = 0;
+                if (!isEventInView || !isEventVisible()) return;
+                if (W === 0 || H === 0) resizeSnow();
+                ctx.clearRect(0, 0, W, H);
+                const swayBase = t * 0.001;
+
+                for (let b = 0; b < 3; b++) {
+                    const list = buckets[b];
+                    ctx.fillStyle = bucketColors[b];
+                    ctx.beginPath();
+                    for (let i = 0; i < list.length; i++) {
+                        const f = list[i];
+                        f.y += f.vy;
+                        f.x += f.vx + Math.sin(swayBase + f.phase) * 0.24;
+                        if (f.y > H + 8) {
+                            f.y = -8;
+                            f.x = Math.random() * W;
+                        }
+                        if (f.x > W + 8) f.x = -8;
+                        if (f.x < -8) f.x = W + 8;
+                        ctx.moveTo(f.x + f.r, f.y);
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    }
+                    ctx.fill();
+                }
+
+                snowRaf = requestAnimationFrame(tickSnow);
             }
         }
 
@@ -1093,6 +2816,16 @@
         function completeActivation(code, days) {
             const now = Date.now();
             const expiry = now + days * 24 * 60 * 60 * 1000;
+            const list = readRawHistory();
+            list.unshift({
+                method: 'Подарочный код',
+                days: days,
+                bonusDays: 0,
+                activatedAt: now,
+                expiresAt: expiry
+            });
+            saveHistory(list);
+
             localStorage.setItem('dany_plus_code', code);
             localStorage.setItem('dany_plus_expiry', String(expiry));
             localStorage.setItem('dany_plus_used_' + code, '1');
@@ -1277,6 +3010,7 @@
                         <span>Звёзды не возвращаются, если вы специально сбросили кэш браузера или вам просто не понравилось.</span>
                     </div>
                     <button class="gold-btn" onclick="goToPublicationsFromModal()" style="margin-top: 14px;">Перейти к публикациям</button>
+                    <button class="ghost-btn" onclick="openHistoryModal()">История активаций</button>
                     <button class="ghost-btn" onclick="closeModal()">Закрыть</button>
                 `;
             } else {
@@ -1322,6 +3056,7 @@
                         <span class="sub-warning-icon">⚠️</span>
                         <span>Звёзды не возвращаются, если вы специально сбросили кэш браузера или вам просто не понравилось.</span>
                     </div>
+                    <button class="ghost-btn" onclick="openHistoryModal()">История активаций</button>
                     <button class="ghost-btn" onclick="closeModal()">Закрыть</button>
                 `;
             }
@@ -1331,12 +3066,16 @@
         }
 
         function closeModal() {
+            if (isWheelSpinning) return;
             const overlay = document.getElementById('modalOverlay');
             const modal = document.getElementById('modal');
             if (!overlay.classList.contains('active') || overlay.classList.contains('closing')) return;
             clearTimeout(modalCloseTimer);
             overlay.classList.remove('active');
             overlay.classList.add('closing');
+            if (location.hash === '#sub' || location.hash.startsWith('#giftcode=')) {
+                history.replaceState(null, '', '#' + sectionToHash[currentActiveSection]);
+            }
             modalCloseTimer = setTimeout(() => {
                 overlay.classList.remove('closing');
                 if (!overlay.classList.contains('active')) {
@@ -1363,7 +3102,10 @@
 
         function switchPubsTab(tab) {
             if (tab === 'plus' && !getPlusStatus()) tab = 'regular';
-            if (currentPubsTab === tab) return;
+            if (currentPubsTab === tab) {
+                updatePubsTabIndicator();
+                return;
+            }
 
             currentPubsTab = tab;
             showingAllPublications = false;
@@ -1514,24 +3256,29 @@
             const canvas = document.getElementById('bgCanvas');
             const ctx = canvas.getContext('2d');
             let W = 0, H = 0, dpr = 1;
-            const dots = [];
+            const blueBuckets = [[], [], []];
+            const goldBucket = [];
 
             function buildDots(w, h) {
-                dots.length = 0;
-                for (let i = 0; i < 110; i++) {
-                    dots.push({
+                blueBuckets[0].length = 0;
+                blueBuckets[1].length = 0;
+                blueBuckets[2].length = 0;
+                goldBucket.length = 0;
+                for (let i = 0; i < 96; i++) {
+                    const dot = {
                         x: Math.random() * w,
                         y: Math.random() * h,
-                        r: 1.2 + Math.random() * 1.2,
-                        baseO: 0.16 + Math.random() * 0.28,
+                        r: 1.2 + Math.random() * 1.1,
                         p1: Math.random() * Math.PI * 2,
                         p2: Math.random() * Math.PI * 2,
-                        p3: Math.random() * Math.PI * 2,
                         s1: 0.00018 + Math.random() * 0.00018,
                         s2: 0.00014 + Math.random() * 0.00014,
                         a1: 7 + Math.random() * 6,
-                        a2: 4 + Math.random() * 4
-                    });
+                        a2: 4 + Math.random() * 4,
+                        isGold: i % 4 === 0
+                    };
+                    if (dot.isGold) goldBucket.push(dot);
+                    blueBuckets[i % 3].push(dot);
                 }
             }
 
@@ -1545,20 +3292,22 @@
                 }
                 const prevW = W;
                 const prevH = H;
-                dpr = Math.min(2, window.devicePixelRatio || 1);
+                dpr = Math.min(1.5, window.devicePixelRatio || 1);
                 W = newW;
                 H = newH;
-                canvas.width = W * dpr;
-                canvas.height = H * dpr;
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                if (dots.length === 0) {
+                if (blueBuckets[0].length === 0) {
                     buildDots(W, H);
                 } else if (prevW > 0 && prevH > 0 && dw >= 2) {
                     const scaleX = W / prevW;
                     const scaleY = H / prevH;
-                    for (let i = 0; i < dots.length; i++) {
-                        dots[i].x *= scaleX;
-                        dots[i].y *= scaleY;
+                    for (let b = 0; b < 3; b++) {
+                        for (let i = 0; i < blueBuckets[b].length; i++) {
+                            blueBuckets[b][i].x *= scaleX;
+                            blueBuckets[b][i].y *= scaleY;
+                        }
                     }
                 }
             }
@@ -1566,19 +3315,39 @@
             resize(true);
             window.addEventListener('resize', () => resize(false), { passive: true });
 
+            const blueColors = [
+                'rgba(59, 130, 246, 0.22)',
+                'rgba(59, 130, 246, 0.34)',
+                'rgba(59, 130, 246, 0.48)'
+            ];
+
             function draw(t) {
                 ctx.clearRect(0, 0, W, H);
                 const isPlus = document.body.classList.contains('plus-active');
-                for (let i = 0; i < dots.length; i++) {
-                    const d = dots[i];
-                    const x = d.x + Math.sin(t * d.s1 + d.p1) * d.a1 + Math.sin(t * d.s2 + d.p2) * d.a2;
-                    const y = d.y + Math.cos(t * d.s1 * 0.9 + d.p2) * d.a1 + Math.cos(t * d.s2 * 1.1 + d.p3) * d.a2;
-                    const o = d.baseO + 0.18 * (0.5 + 0.5 * Math.sin(t * d.s1 + d.p3));
-                    ctx.fillStyle = isPlus && i % 4 === 0
-                        ? `rgba(255, 165, 30, ${o.toFixed(3)})`
-                        : `rgba(59, 130, 246, ${o.toFixed(3)})`;
+                for (let b = 0; b < 3; b++) {
+                    const list = blueBuckets[b];
+                    ctx.fillStyle = blueColors[b];
                     ctx.beginPath();
-                    ctx.arc(x, y, d.r, 0, Math.PI * 2);
+                    for (let i = 0; i < list.length; i++) {
+                        const d = list[i];
+                        if (isPlus && d.isGold) continue;
+                        const x = d.x + Math.sin(t * d.s1 + d.p1) * d.a1 + Math.sin(t * d.s2 + d.p2) * d.a2;
+                        const y = d.y + Math.cos(t * d.s1 * 0.9 + d.p2) * d.a1 + Math.cos(t * d.s2 * 1.1 + d.p1) * d.a2;
+                        ctx.moveTo(x + d.r, y);
+                        ctx.arc(x, y, d.r, 0, Math.PI * 2);
+                    }
+                    ctx.fill();
+                }
+                if (isPlus && goldBucket.length > 0) {
+                    ctx.fillStyle = 'rgba(255, 165, 30, 0.36)';
+                    ctx.beginPath();
+                    for (let i = 0; i < goldBucket.length; i++) {
+                        const d = goldBucket[i];
+                        const x = d.x + Math.sin(t * d.s1 + d.p1) * d.a1 + Math.sin(t * d.s2 + d.p2) * d.a2;
+                        const y = d.y + Math.cos(t * d.s1 * 0.9 + d.p2) * d.a1 + Math.cos(t * d.s2 * 1.1 + d.p1) * d.a2;
+                        ctx.moveTo(x + d.r, y);
+                        ctx.arc(x, y, d.r, 0, Math.PI * 2);
+                    }
                     ctx.fill();
                 }
                 requestAnimationFrame(draw);
@@ -1633,7 +3402,7 @@
             });
         }
 
-        const sections = ['about', 'publications', 'contact'];
+        const sections = ['about', 'publications', 'contact', 'event'];
         const navLinks = document.querySelectorAll('.nav-link');
         const indicator = document.getElementById('navIndicator');
         const nav = document.getElementById('nav');
@@ -1657,7 +3426,7 @@
 
         function updateIndicator(sectionId) {
             const activeLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
-            if (!activeLink) return;
+            if (!activeLink || activeLink.offsetWidth === 0) return;
             navLinks.forEach(l => l.classList.remove('active'));
             activeLink.classList.add('active');
             const navRect = nav.getBoundingClientRect();
@@ -1675,6 +3444,7 @@
             const scrollPos = window.scrollY + window.innerHeight * 0.45;
             let current = 'about';
             for (let i = sections.length - 1; i >= 0; i--) {
+                if (sections[i] === 'event' && !isEventVisible()) continue;
                 const sec = document.getElementById(sections[i]);
                 if (sec && sec.offsetTop <= scrollPos) {
                     current = sections[i];
@@ -1687,9 +3457,12 @@
             }
         }
 
-        const sectionToHash = { about: 'home', publications: 'publications', contact: 'contact' };
+        const sectionToHash = { about: 'home', publications: 'publications', contact: 'contact', event: 'event' };
 
         function goToSection(sectionId, smooth) {
+            if (sectionId === 'event' && !isEventVisible()) {
+                sectionId = 'about';
+            }
             currentActiveSection = sectionId;
             updateIndicator(sectionId);
             armScrollLock();
@@ -1713,13 +3486,35 @@
         function applyInitialHash() {
             const hash = location.hash;
             if (hash.startsWith('#giftcode=') || hash === '#sub') {
-                goToSection('about', false);
-                setTimeout(handleHash, 300);
+                currentActiveSection = 'about';
+                updateIndicator('about');
+                window.scrollTo({ top: 0, behavior: 'auto' });
+                setTimeout(handleHash, 120);
                 return;
             }
-            const sectionId = ['publications', 'contact'].includes(hash.slice(1)) ? hash.slice(1) : 'about';
+            const target = hash.slice(1);
+            let sectionId = 'about';
+            if (target === 'publications' || target === 'contact') {
+                sectionId = target;
+            } else if (target === 'event' && isEventVisible()) {
+                sectionId = 'event';
+            }
             goToSection(sectionId, false);
         }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const historyOverlay = document.getElementById('historyModalOverlay');
+                const oddsOverlay = document.getElementById('oddsModalOverlay');
+                if (historyOverlay.classList.contains('active')) {
+                    closeHistoryModal();
+                } else if (oddsOverlay.classList.contains('active')) {
+                    closeOddsModal();
+                } else {
+                    closeModal();
+                }
+            }
+        });
 
         window.addEventListener('hashchange', handleHash);
         window.addEventListener('scroll', trackScroll, { passive: true });
@@ -1732,17 +3527,42 @@
         );
 
         setInterval(updatePlusUI, 60000);
+        setInterval(updateEventState, 1000);
 
         function init() {
+            initAndNormalizeHistory();
             initBgCanvas();
+            initEventSnow();
             renderSocialLinks();
             updatePlusUI();
+            updateEventState();
 
             GlisseGlass.refresh();
             GlisseGlass.attachPullable(document.getElementById('logoBtn'), { holdDelay: 100 });
             GlisseGlass.attachPullable(document.getElementById('showMoreBtn'), { holdDelay: 100 });
             GlisseGlass.attachPullable(document.getElementById('footerSubBtn'), { holdDelay: 100 });
+            GlisseGlass.attachPullable(document.getElementById('betaBadgeBtn'), {
+                holdDelay: 95,
+                maxAnchorShift: 6,
+                maxStretchX: 0.16,
+                maxStretchY: 0.16
+            });
+            GlisseGlass.attachPullable(document.getElementById('claimGiftBtn'), { holdDelay: 100 });
             GlisseGlass.attachPullable(document.getElementById('modalCloseBtn'), {
+                holdDelay: 95,
+                maxAnchorShift: 7,
+                maxStretchX: 0.22,
+                maxStretchY: 0.22,
+                pullRange: 60
+            });
+            GlisseGlass.attachPullable(document.getElementById('oddsCloseBtn'), {
+                holdDelay: 95,
+                maxAnchorShift: 7,
+                maxStretchX: 0.22,
+                maxStretchY: 0.22,
+                pullRange: 60
+            });
+            GlisseGlass.attachPullable(document.getElementById('historyCloseBtn'), {
                 holdDelay: 95,
                 maxAnchorShift: 7,
                 maxStretchX: 0.22,
@@ -1774,4 +3594,4 @@
         init();
     </script>
 </body>
-</html>  
+</html>
