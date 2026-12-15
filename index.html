@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Моё цифровое пространство - публикации, проекты и связь со мной в одном месте.">
     <title>Dany's сайт-хаб</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
     <link rel="stylesheet" href="./design.css">
     <style>
         * {
@@ -81,14 +84,99 @@
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
-            padding: 11px 22px;
+            padding: 8px 18px;
             background: var(--lg-tint-btn);
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             cursor: grab;
             color: var(--text-primary);
+        }
+
+        .logo-slot {
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.22, 1.32, 0.36, 1), filter 0.22s ease;
+        }
+
+        .logo-img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+
+        .logo-emoji {
+            font-size: 1.48rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .logo.is-logo-away .logo-slot {
+            opacity: 0;
+            transform: scale(0.4);
+            transition: opacity 0.14s ease, transform 0.14s ease;
+        }
+
+        .logo-slot.is-swapping-out {
+            opacity: 0;
+            transform: scale(0.45) rotate(-18deg);
+            filter: blur(3px);
+        }
+
+        .flying-logo-clone {
+            position: fixed;
+            z-index: 4000;
+            pointer-events: none;
+            object-fit: contain;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-origin: top left;
+            will-change: transform, opacity;
+            transition: transform 0.52s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.18s ease;
+        }
+
+        .snow-cap {
+            display: none;
+            position: absolute !important;
+            pointer-events: none;
+            z-index: 12 !important;
+        }
+
+        body.event-snow-active .snow-cap {
+            display: block;
+        }
+
+        .snow-cap-logo {
+            top: -5px;
+            left: 10px;
+            right: 10px;
+            height: 16px;
+        }
+
+        .snow-cap-nav {
+            top: -6px;
+            left: 12px;
+            right: 12px;
+            height: 18px;
+        }
+
+        .snow-cap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
         }
 
         .logo-blue {
@@ -1003,9 +1091,15 @@
             border-color: rgba(255, 165, 30, 0.34);
         }
 
+        .odds-row.is-mythic {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.14), rgba(245, 158, 11, 0.14));
+            border-color: rgba(244, 114, 182, 0.38);
+        }
+
         .odds-days { font-weight: 700; color: var(--text-primary); }
         .odds-chance { font-size: 0.84rem; color: var(--text-secondary); text-align: right; }
         .odds-row.is-legendary .odds-chance { color: #ffd180; font-weight: 600; }
+        .odds-row.is-mythic .odds-chance { color: #f9a8d4; font-weight: 700; }
 
         .history-item {
             padding: 14px;
@@ -1070,6 +1164,195 @@
             color: var(--text-secondary);
             font-size: 0.94rem;
             line-height: 1.5;
+        }
+
+        .modal-overlay.about-overlay.active {
+            animation: overlayIn 0.34s ease both;
+        }
+
+        .modal-overlay.about-overlay.active .modal {
+            animation: aboutModalIn 0.5s cubic-bezier(0.22, 1.18, 0.36, 1) both;
+        }
+
+        .modal-overlay.about-overlay.closing:not(.active) {
+            display: flex;
+            pointer-events: none;
+            animation: overlayOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .modal-overlay.about-overlay.closing:not(.active) .modal {
+            animation: aboutModalOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes aboutModalIn {
+            from { opacity: 0; transform: translateY(-28px) scale(0.86); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes aboutModalOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(-20px) scale(0.88); }
+        }
+
+        .about-hero-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-top: 6px;
+        }
+
+        .about-logo-target {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            filter: drop-shadow(0 10px 24px rgba(59, 130, 246, 0.35));
+            transition: opacity 0.16s ease, transform 0.36s cubic-bezier(0.22, 1.32, 0.36, 1), filter 0.2s ease;
+        }
+
+        .about-logo-target.is-landed {
+            opacity: 1;
+        }
+
+        .about-logo-target.is-clickable {
+            cursor: pointer;
+        }
+
+        .about-logo-target.is-swapping-out {
+            opacity: 0;
+            transform: scale(0.45) rotate(-18deg);
+            filter: blur(4px);
+        }
+
+        .about-logo-target img {
+            width: 92px;
+            height: 92px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .about-logo-target .about-logo-emoji {
+            font-size: 3.4rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .about-site-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .about-customize-wrap {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .about-customize-wrap.is-visible {
+            display: flex;
+        }
+
+        .about-customize-btn {
+            padding: 9px 20px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 220, 120, 0.22), rgba(255, 140, 0, 0.30));
+            color: #ffd180;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: grab;
+        }
+
+        .logo-picker-row {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            width: 100%;
+        }
+
+        .logo-picker-row.is-open {
+            display: flex;
+            animation: modalIn 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+        }
+
+        .logo-pick-item {
+            width: 48px;
+            height: 48px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 1.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .logo-pick-item img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .logo-pick-item.is-selected {
+            background: linear-gradient(135deg, rgba(255, 220, 120, 0.28), rgba(255, 140, 0, 0.38));
+            box-shadow: 0 0 16px rgba(255, 165, 30, 0.35), inset 0 0 0 1.5px rgba(255, 204, 0, 0.75);
+        }
+
+        .about-card-block {
+            padding: 13px 15px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.89rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+
+        .about-card-block b {
+            color: var(--text-primary);
+        }
+
+        .about-block-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .about-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 6px;
+        }
+
+        .about-timeline-row {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .about-timeline-row b {
+            color: #93c5fd;
         }
 
         footer {
@@ -1252,6 +1535,10 @@
         .modal-odds,
         .modal-history {
             max-width: 450px;
+        }
+
+        .modal-about {
+            max-width: 490px;
         }
 
         .lg-modal-bg {
@@ -1615,13 +1902,41 @@
 
     <header>
         <a href="#home" class="logo lg-surface lg-plus-reactive" id="logoBtn" data-lg="logo" data-lg-radius="999">
-            <span>🌐</span>
+            <div class="snow-cap snow-cap-logo" aria-hidden="true">
+                <svg viewBox="0 0 220 22" preserveAspectRatio="none" fill="none">
+                    <path d="M4,11 Q26,5 52,10 Q84,15 114,9 Q148,14 182,9 Q204,7 216,12 Q204,17 182,14 Q148,19 114,14 Q84,20 52,15 Q26,17 4,11 Z" fill="rgba(5, 14, 34, 0.42)"/>
+                    <path d="M2,10 C18,1 40,2 58,7 C78,0 104,1 124,6 C146,0 174,1 196,6 C206,4 214,6 218,10 C212,14 202,13 192,15 C180,17 168,12 152,14 C138,16 128,11 112,13 C96,15 84,19 72,13 C56,15 44,12 28,14 C16,16 6,13 2,10 Z" fill="url(#snowCapGrad)"/>
+                    <path d="M12,7 C30,3 48,4 68,7 C88,3 110,3 130,7 C152,3 176,4 204,7" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="snowCapGrad" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="55%" stop-color="#e0f2fe"/>
+                            <stop offset="100%" stop-color="#93c5fd"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="logo-slot" id="headerLogoSlot"></span>
             <span class="logo-text">
                 <span class="logo-blue">Dany</span><span class="logo-white">.run.place</span><span class="logo-plus">+</span>
             </span>
         </a>
 
         <nav id="nav" class="lg-plus-reactive">
+            <div class="snow-cap snow-cap-nav" aria-hidden="true">
+                <svg viewBox="0 0 360 22" preserveAspectRatio="none" fill="none">
+                    <path d="M4,12 Q45,17 92,11 Q145,18 194,11 Q246,17 302,11 Q336,15 356,12 Q336,19 302,16 Q246,21 194,16 Q145,22 92,16 Q45,21 4,12 Z" fill="rgba(5, 14, 34, 0.42)"/>
+                    <path d="M2,10 C22,2 48,2 72,7 C98,1 132,1 158,6 C188,0 220,1 248,7 C276,1 310,2 338,7 C348,5 354,7 358,10 C350,14 336,13 320,15 C304,17 288,12 268,14 C248,16 232,19 216,13 C194,15 178,12 156,14 C136,16 122,19 104,13 C84,15 68,12 46,14 C28,16 10,14 2,10 Z" fill="url(#snowCapNavGrad)"/>
+                    <path d="M16,6 C48,3 78,4 114,7 C154,3 196,3 238,7 C276,3 314,4 344,7" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="snowCapNavGrad" x1="0" y1="0" x2="0" y2="19" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="55%" stop-color="#e0f2fe"/>
+                            <stop offset="100%" stop-color="#93c5fd"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
             <div class="lg-bar-bg lg-surface" data-lg="bar" data-lg-radius="999"></div>
             <div class="nav-indicator lg-lens-pill" id="navIndicator" data-lg="lens" data-lg-radius="999"></div>
             <a href="#home" class="nav-link active" data-section="about">Главная</a>
@@ -1804,7 +2119,7 @@
                                 <div class="promo-left">
                                     <span class="promo-tag">Акция</span>
                                     <div class="promo-title">Подписка <span>Плюс</span></div>
-                                    <div class="promo-sub">Случайный подарок от 3 до 14 дней в колесе фортуны</div>
+                                    <div class="promo-sub">Случайный подарок от 3 до 27 дней в колесе фортуны</div>
 
                                     <div class="promo-end-countdown" id="promoEndCountdown">
                                         <span>⏳</span>
@@ -1910,6 +2225,68 @@
         </div>
     </div>
 
+    <div class="modal-overlay about-overlay" id="aboutModalOverlay">
+        <div class="modal modal-about" id="aboutModal">
+            <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
+            <button class="modal-close lg-surface" id="aboutCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeAboutModal()" aria-label="Закрыть"><span>✕</span></button>
+            <div class="modal-scroll" id="aboutModalScroll">
+                <div id="aboutModalContent">
+                    <div class="about-hero-box">
+                        <div class="about-logo-target" id="aboutLogoTarget" onclick="onAboutLogoClick()"></div>
+                        <div class="about-site-name">
+                            <span class="logo-blue">Dany</span><span class="logo-white">.run.place</span><span class="logo-plus">+</span>
+                        </div>
+                    </div>
+
+                    <div class="about-customize-wrap" id="aboutCustomizeWrap">
+                        <button class="about-customize-btn lg-surface" id="aboutCustomizeBtn" data-lg="button" data-lg-radius="999" type="button" onclick="toggleLogoPicker()">
+                            <span>Сменить логотип</span>
+                        </button>
+                        <div class="logo-picker-row" id="logoPickerRow">
+                            <button class="logo-pick-item lg-surface" data-lg="button" data-lg-radius="999" data-logo-id="default" type="button" onclick="selectCustomLogo('default')" title="Основной">
+                                <img src="./logo.png" alt="" draggable="false" id="pickerDefaultImg">
+                            </button>
+                            <button class="logo-pick-item lg-surface" data-lg="button" data-lg-radius="999" data-logo-id="globe" type="button" onclick="selectCustomLogo('globe')" title="Старый">
+                                <span>🌐</span>
+                            </button>
+                            <button class="logo-pick-item lg-surface" data-lg="button" data-lg-radius="999" data-logo-id="star" type="button" onclick="selectCustomLogo('star')" title="Плюс">
+                                <span>🌟</span>
+                            </button>
+                            <button class="logo-pick-item lg-surface" data-lg="button" data-lg-radius="999" data-logo-id="dotted" type="button" onclick="selectCustomLogo('dotted')" title="Прозрачный">
+                                <span>🫥</span>
+                            </button>
+                            <button class="logo-pick-item lg-surface" data-lg="button" data-lg-radius="999" data-logo-id="distorted" type="button" onclick="selectCustomLogo('distorted')" title="Особый">
+                                <span>🫪</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="about-card-block">
+                        <div class="about-block-title">О сайте</div>
+                        Сайт <b>dany.run.place</b>, основанный в 2026 году в мае, создан разработчиком <b>Dany</b>. Это личное цифровое пространство, где собраны публикации, сезонные события, обновления и связь со мной в одном месте.
+                    </div>
+
+                    <div class="about-card-block">
+                        <div class="about-block-title">Про логотип и авторские права</div>
+                        Сам логотип был вдохновлен образом <b>ChatGPT Skydive</b>, но именно вдохновлен - это не копия и не использование чужих исходников. Иконка отрисована по-своему, а тема, дизайн, анимации и весь код сайта написаны отдельно и никак не связаны с чужим проектом или брендом. Все права на оформление сайта и публикации принадлежат автору.
+                    </div>
+
+                    <div class="about-card-block">
+                        <div class="about-block-title">История сайта</div>
+                        <div class="about-timeline">
+                            <div class="about-timeline-row"><b>Май 2026</b> - запуск сайта-хаба и первые публикации.</div>
+                            <div class="about-timeline-row"><b>Июнь 2026</b> - выход из бета-версии и доработка дизайна.</div>
+                            <div class="about-timeline-row"><b>Осень 2026</b> - появление событий и подписки Плюс.</div>
+                            <div class="about-timeline-row"><b>Ноябрь - Декабрь 2026</b> - редизайн в стиле Liquid Glass, собственный логотип и Рождественское событие.</div>
+                        </div>
+                    </div>
+
+                    <button class="ghost-btn" id="aboutDoneBtn" onclick="closeAboutModal()">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal-overlay odds-overlay" id="oddsModalOverlay" onclick="if(event.target===this) closeOddsModal()">
         <div class="modal modal-odds plus-theme" id="oddsModal">
             <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
@@ -1918,9 +2295,13 @@
                 <div id="oddsModalContent">
                     <h2 class="modal-title">🎯 Шансы выпадения</h2>
                     <div class="odds-list">
+                        <div class="odds-row is-mythic">
+                            <span class="odds-days">27 дней Плюс</span>
+                            <span class="odds-chance">Уникальный (1.27%)</span>
+                        </div>
                         <div class="odds-row is-legendary">
                             <span class="odds-days">14 дней Плюс</span>
-                            <span class="odds-chance">Самый меньший (4%)</span>
+                            <span class="odds-chance">Очень редкий (4%)</span>
                         </div>
                         <div class="odds-row">
                             <span class="odds-days">10 дней Плюс</span>
@@ -1936,7 +2317,7 @@
                         </div>
                         <div class="odds-row">
                             <span class="odds-days">3 дня Плюс</span>
-                            <span class="odds-chance">Обычный (42%)</span>
+                            <span class="odds-chance">Обычный (40.73%)</span>
                         </div>
                     </div>
                     <button class="ghost-btn" id="oddsDoneBtn" onclick="closeOddsModal()">Закрыть</button>
@@ -1964,6 +2345,7 @@
         const IS_PUBLIC = true;
         const EVENT_DEBUG_DAYS = null;
         const EVENT_DEBUG_END_DAYS = null;
+        const EVENT_HARD_END = new Date(2027, 0, 18, 23, 59, 59).getTime();
 
         const CONFIG = {
             publications: [
@@ -1973,12 +2355,14 @@
                 { date: '05-09-2026 14:49', title: 'Крупное обновление', excerpt: 'Я выпустил крупное обновление, новая вкладка - событие. Теперь каждую осень (Зиму тоже может быть но это не точно) будут проходить события с призами.' },
                 { date: '19-11-2026 22:55', title: 'Конец осеннего события', excerpt: 'Вот и закончилось осеннее событие, и кстатит интересный факт - никто не забрал не один приз, но в новом обновлении появилась подписка плюс.'},
                 { date: '28-11-2026 13:04', title: 'Редизайн сайта', excerpt: 'Я сделал редизайн сайта, а так-же исправил многие ошибки, этот дизайн было довольно трудно сделать но как видите получилось.' },
-                { date: '7-12-2026 17:00', title: 'Рождественское событие', excerpt: 'Новое рождественское событие уже появилось, там таймер до нового года и скоро на новый год будет подарок!' }
+                { date: '7-12-2026 17:00', title: 'Рождественское событие', excerpt: 'Новое рождественское событие уже появилось, там таймер до нового года и скоро на новый год будет подарок!' },
+                { date: '15-12-2026 15:00', title: 'Обновление!!', excerpt: 'Вот вышло обновление этого сайта, добавлен снег (но на время) и вкладка "о сайте" чтобы открыть влкадку о сайте нажмите 3 раза подряд на логотип.' }
             ],
             plusPublications: [
                 { date: '19-11-2026 23:00', title: 'Поздравляю!', excerpt: 'Спасибо за приобретение подписки Плюс! А здесь будут особенные публикации только для пользователей с подпиской Плюс.' },
                 { date: '28-11-2026 13:05', title: 'Бета-тест', excerpt: 'Скоро будет бета тестирование, в ближайшие несколько часов, может задержаться до 30 ноября. Ожидайте!' },
-                { date: '29-11-2026 12:11', title: 'Бета-тестирование открыто', excerpt: 'Бета тестирование открыто, во вкладке Событие. Релиз для всех пользователей состоится примерно 5-7 декабря.' }
+                { date: '29-11-2026 12:11', title: 'Бета-тестирование открыто', excerpt: 'Бета тестирование открыто, во вкладке Событие. Релиз для всех пользователей состоится примерно 5-7 декабря.' },
+                { date: '15-12-2026 15:02', title: 'Новая функция для обладателей подписки плюс', excerpt: 'Добавлена возможность кастомизировать логотип на эмодзи, пока только 5 на выбор. Чтобы изменить логотип нажмите 3 раза по логотипу dany.run.place и выберите логотип.' }
             ],
             socialLinks: [
                 { icon: '✈️', name: 'Telegram Channel', url: 'https://t.me/DanyNet' }
@@ -1992,18 +2376,30 @@
         ];
 
         const WHEEL_SEGMENTS = [
-            { days: 3, label: '3 дня', weight: 42, colorA: '#1e3a8a', colorB: '#1d4ed8' },
+            { days: 3, label: '3 дня', weight: 40.73, colorA: '#1e3a8a', colorB: '#1d4ed8' },
             { days: 5, label: '5 дней', weight: 28, colorA: '#0f766e', colorB: '#0284c7' },
             { days: 7, label: '7 дней', weight: 17, colorA: '#4338ca', colorB: '#6366f1' },
             { days: 10, label: '10 дней', weight: 9, colorA: '#9a3412', colorB: '#ea580c' },
-            { days: 14, label: '14 дней', weight: 4, colorA: '#b45309', colorB: '#f59e0b' }
+            { days: 14, label: '14 дней', weight: 4, colorA: '#b45309', colorB: '#f59e0b' },
+            { days: 27, label: '27 дней', weight: 1.27, colorA: '#831843', colorB: '#ec4899' }
         ];
+
+        const LOGO_OPTIONS = {
+            default: { type: 'img' },
+            globe: { type: 'emoji', value: '🌐' },
+            star: { type: 'emoji', value: '🌟' },
+            dotted: { type: 'emoji', value: '🫥' },
+            distorted: { type: 'emoji', value: '🫪' }
+        };
 
         const TG_CHANNEL_URL = 'https://t.me/DanyNet/8';
         const TG_DM_URL = 'https://t.me/DanyNet?direct';
         const NY_CLAIMED_KEY = 'dany_ny2027_claimed';
         const PLUS_HISTORY_KEY = 'dany_plus_history';
         const PLUS_HISTORY_VER_KEY = 'dany_plus_history_v3';
+        const LOGO_PREF_KEY = 'dany_plus_saved_logo';
+        const LOGO_RELOAD_COUNT_KEY = 'dany_logo_reload_count';
+        const LOGO_CACHE_V_KEY = 'dany_logo_cache_v';
 
         let showingAllPublications = false;
         const visibleLimit = 3;
@@ -2012,8 +2408,14 @@
         let modalCloseTimer = null;
         let oddsCloseTimer = null;
         let historyCloseTimer = null;
+        let aboutCloseTimer = null;
+        let aboutReturnTimer = null;
+        let aboutFlightTimer = null;
+        let activeFlyingClone = null;
         let lastPlusActive = null;
         let lastCanSeeEvent = null;
+        let lastEventEnded = null;
+        let lastDisplayedLogo = null;
         let lastTimerSecond = -1;
         let lastIceStageClass = '';
         let lastClaimBtnClass = '';
@@ -2022,6 +2424,116 @@
         let isWheelSpinning = false;
         let isActivatingGift = false;
         let isEventInView = false;
+
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+
+        function getLogoSrc() {
+            const v = localStorage.getItem(LOGO_CACHE_V_KEY);
+            return v ? `./logo.png?v=${v}` : './logo.png';
+        }
+
+        function syncFavicon() {
+            const src = getLogoSrc();
+            document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((lnk) => {
+                lnk.setAttribute('href', src);
+            });
+            const pickerImg = document.getElementById('pickerDefaultImg');
+            if (pickerImg) pickerImg.src = src;
+        }
+
+        function getEffectiveLogoId() {
+            if (!getPlusStatus()) return 'default';
+            const saved = localStorage.getItem(LOGO_PREF_KEY);
+            return saved && LOGO_OPTIONS[saved] ? saved : 'default';
+        }
+
+        function trackLogoReloadCache() {
+            if (getEffectiveLogoId() !== 'default') return;
+            let count = parseInt(localStorage.getItem(LOGO_RELOAD_COUNT_KEY) || '0', 10);
+            if (Number.isNaN(count)) count = 0;
+            count += 1;
+            if (count >= 5) {
+                count = 0;
+                try {
+                    localStorage.setItem(LOGO_CACHE_V_KEY, String(Date.now()));
+                } catch (_) {}
+            }
+            try {
+                localStorage.setItem(LOGO_RELOAD_COUNT_KEY, String(count));
+            } catch (_) {}
+        }
+
+        function createLogoInnerHtml(logoId, isBig) {
+            const opt = LOGO_OPTIONS[logoId] || LOGO_OPTIONS.default;
+            if (opt.type === 'img') {
+                const src = getLogoSrc();
+                return `<img src="${src}" alt="" class="${isBig ? '' : 'logo-img'}" draggable="false" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='./logo.png?v='+Date.now();}">`;
+            }
+            return `<span class="${isBig ? 'about-logo-emoji' : 'logo-emoji'}">${opt.value}</span>`;
+        }
+
+        function renderLogoSlot(slotEl, logoId, isBig, animate) {
+            if (!slotEl) return;
+            if (!animate) {
+                slotEl.innerHTML = createLogoInnerHtml(logoId, isBig);
+                return;
+            }
+            slotEl.classList.add('is-swapping-out');
+            setTimeout(() => {
+                slotEl.innerHTML = createLogoInnerHtml(logoId, isBig);
+                requestAnimationFrame(() => {
+                    slotEl.classList.remove('is-swapping-out');
+                });
+            }, 170);
+        }
+
+        function syncLogoPickerSelection() {
+            const activeId = getEffectiveLogoId();
+            document.querySelectorAll('#logoPickerRow .logo-pick-item').forEach((btn) => {
+                btn.classList.toggle('is-selected', btn.dataset.logoId === activeId);
+            });
+        }
+
+        function applyDisplayedLogo(animate) {
+            const nextId = getEffectiveLogoId();
+            if (lastDisplayedLogo === nextId && animate) return;
+            lastDisplayedLogo = nextId;
+            renderLogoSlot(document.getElementById('headerLogoSlot'), nextId, false, animate);
+            const aboutTarget = document.getElementById('aboutLogoTarget');
+            if (aboutTarget && document.getElementById('aboutModalOverlay').classList.contains('active')) {
+                renderLogoSlot(aboutTarget, nextId, true, animate);
+            }
+            syncLogoPickerSelection();
+        }
+
+        function selectCustomLogo(logoId) {
+            if (!getPlusStatus() || !LOGO_OPTIONS[logoId]) return;
+            try {
+                localStorage.setItem(LOGO_PREF_KEY, logoId);
+            } catch (_) {}
+            if (lastDisplayedLogo !== logoId) {
+                lastDisplayedLogo = logoId;
+                renderLogoSlot(document.getElementById('headerLogoSlot'), logoId, false, true);
+                renderLogoSlot(document.getElementById('aboutLogoTarget'), logoId, true, true);
+            }
+            syncLogoPickerSelection();
+        }
+
+        function toggleLogoPicker() {
+            if (!getPlusStatus()) return;
+            const row = document.getElementById('logoPickerRow');
+            row.classList.toggle('is-open');
+            if (row.classList.contains('is-open')) {
+                syncLogoPickerSelection();
+                GlisseGlass.refresh(document.getElementById('aboutModalOverlay'));
+            }
+        }
+
+        function onAboutLogoClick() {
+            if (!getPlusStatus()) return;
+            toggleLogoPicker();
+        }
 
         function bindModalPullables() {
             GlisseGlass.refresh(document.getElementById('modalOverlay'));
@@ -2096,7 +2608,7 @@
                         if (!isEventCode && localStorage.getItem(NY_CLAIMED_KEY) === '1' && matched) {
                             const spanDays = Math.round((expiry - activatedAt) / 86400000);
                             const diffBonus = spanDays - matched.days;
-                            if ([3, 5, 7, 10, 14].includes(diffBonus)) {
+                            if ([3, 5, 7, 10, 14, 27].includes(diffBonus)) {
                                 extensions.push({ source: 'Событие', days: diffBonus });
                             }
                         }
@@ -2165,7 +2677,7 @@
                     if (m.method === 'Подарочный код' && m.extensions.length === 0 && localStorage.getItem(NY_CLAIMED_KEY) === '1') {
                         const spanDays = Math.round((m.expiresAt - m.activatedAt) / 86400000);
                         const diffBonus = spanDays - m.days;
-                        if ([3, 5, 7, 10, 14].includes(diffBonus)) {
+                        if ([3, 5, 7, 10, 14, 27].includes(diffBonus)) {
                             m.extensions.push({ source: 'Событие', days: diffBonus });
                         }
                     }
@@ -2196,14 +2708,24 @@
             return { code: code, expiry: expiry };
         }
 
+        function isEventSeasonEnded() {
+            if (EVENT_DEBUG_END_DAYS !== null && EVENT_DEBUG_END_DAYS <= 0) return true;
+            if (EVENT_DEBUG_DAYS !== null) return false;
+            return Date.now() > EVENT_HARD_END;
+        }
+
         function isEventVisible() {
+            if (isEventSeasonEnded()) return false;
             return IS_PUBLIC || Boolean(getPlusStatus());
         }
 
         function updatePlusUI() {
             const status = getPlusStatus();
             const isActive = Boolean(status);
-            const canSeeEvent = IS_PUBLIC || isActive;
+            const seasonEnded = isEventSeasonEnded();
+            const canSeeEvent = !seasonEnded && (IS_PUBLIC || isActive);
+
+            document.body.classList.toggle('event-snow-active', !seasonEnded);
 
             if (isActive) {
                 document.body.classList.add('plus-active');
@@ -2215,6 +2737,17 @@
                 document.getElementById('pubsTabsWrap').classList.remove('visible');
                 if (currentPubsTab === 'plus') {
                     currentPubsTab = 'regular';
+                }
+            }
+
+            const customizeWrap = document.getElementById('aboutCustomizeWrap');
+            const aboutLogoTarget = document.getElementById('aboutLogoTarget');
+            const logoPickerRow = document.getElementById('logoPickerRow');
+            if (customizeWrap && aboutLogoTarget) {
+                customizeWrap.classList.toggle('is-visible', isActive);
+                aboutLogoTarget.classList.toggle('is-clickable', isActive);
+                if (!isActive && logoPickerRow) {
+                    logoPickerRow.classList.remove('is-open');
                 }
             }
 
@@ -2230,9 +2763,12 @@
                 goToSection('about', false);
             }
 
-            if (lastPlusActive !== isActive || lastCanSeeEvent !== canSeeEvent) {
+            applyDisplayedLogo(lastPlusActive !== null);
+
+            if (lastPlusActive !== isActive || lastCanSeeEvent !== canSeeEvent || lastEventEnded !== seasonEnded) {
                 lastPlusActive = isActive;
                 lastCanSeeEvent = canSeeEvent;
+                lastEventEnded = seasonEnded;
                 renderPublications();
                 updatePubsTabIndicator();
                 updateIndicator(currentActiveSection);
@@ -2265,10 +2801,7 @@
             if (EVENT_DEBUG_END_DAYS !== null) {
                 return Math.max(0, EVENT_DEBUG_END_DAYS * 86400000);
             }
-            const now = new Date();
-            const targetYear = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
-            const endTarget = new Date(targetYear, 0, 18, 23, 59, 59);
-            return Math.max(0, endTarget.getTime() - now.getTime());
+            return Math.max(0, EVENT_HARD_END - Date.now());
         }
 
         function hasClaimedNewYearGift() {
@@ -2294,6 +2827,13 @@
         }
 
         function updateEventState() {
+            if (isEventSeasonEnded()) {
+                if (lastEventEnded !== true) {
+                    updatePlusUI();
+                }
+                return;
+            }
+
             const ms = getEventRemainingMs();
             const totalSecs = Math.floor(ms / 1000);
             const timerWrap = document.getElementById('eventTimerWrap');
@@ -2397,6 +2937,142 @@
             bindModalPullables();
         }
 
+        function openAboutSiteModal() {
+            const overlay = document.getElementById('aboutModalOverlay');
+            const logoBtn = document.getElementById('logoBtn');
+            const headerSlot = document.getElementById('headerLogoSlot');
+            const targetSlot = document.getElementById('aboutLogoTarget');
+            const doneBtn = document.getElementById('aboutDoneBtn');
+            const customizeBtn = document.getElementById('aboutCustomizeBtn');
+            const customizeWrap = document.getElementById('aboutCustomizeWrap');
+            const pickerRow = document.getElementById('logoPickerRow');
+
+            if (overlay.classList.contains('active')) return;
+
+            clearTimeout(aboutCloseTimer);
+            clearTimeout(aboutReturnTimer);
+            clearTimeout(aboutFlightTimer);
+            if (activeFlyingClone) {
+                activeFlyingClone.remove();
+                activeFlyingClone = null;
+            }
+
+            const activeLogoId = getEffectiveLogoId();
+            const isPlus = Boolean(getPlusStatus());
+            customizeWrap.classList.toggle('is-visible', isPlus);
+            targetSlot.classList.toggle('is-clickable', isPlus);
+            pickerRow.classList.remove('is-open');
+            renderLogoSlot(targetSlot, activeLogoId, true, false);
+            syncLogoPickerSelection();
+
+            const startRect = headerSlot.getBoundingClientRect();
+
+            overlay.classList.remove('closing', 'active');
+            targetSlot.classList.remove('is-landed');
+            document.getElementById('aboutModalScroll').scrollTop = 0;
+
+            overlay.style.opacity = '0';
+            overlay.style.display = 'flex';
+            const endRect = targetSlot.getBoundingClientRect();
+            overlay.style.display = '';
+            overlay.style.opacity = '';
+
+            overlay.classList.add('active');
+            logoBtn.classList.add('is-logo-away');
+
+            const opt = LOGO_OPTIONS[activeLogoId] || LOGO_OPTIONS.default;
+            let clone;
+            if (opt.type === 'img') {
+                clone = document.createElement('img');
+                clone.src = getLogoSrc();
+                clone.alt = '';
+            } else {
+                clone = document.createElement('span');
+                clone.textContent = opt.value;
+                clone.style.fontSize = '1.48rem';
+                clone.style.lineHeight = '1';
+            }
+            clone.className = 'flying-logo-clone';
+            clone.style.left = `${startRect.left}px`;
+            clone.style.top = `${startRect.top}px`;
+            clone.style.width = `${startRect.width}px`;
+            clone.style.height = `${startRect.height}px`;
+            document.body.appendChild(clone);
+            activeFlyingClone = clone;
+
+            const dx = endRect.left - startRect.left;
+            const dy = endRect.top - startRect.top;
+            const scale = endRect.width / Math.max(1, startRect.width);
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    if (activeFlyingClone !== clone) return;
+                    clone.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                });
+            });
+
+            aboutFlightTimer = setTimeout(() => {
+                targetSlot.classList.add('is-landed');
+                if (activeFlyingClone === clone) {
+                    clone.style.opacity = '0';
+                    setTimeout(() => {
+                        if (clone.parentNode) clone.remove();
+                        if (activeFlyingClone === clone) activeFlyingClone = null;
+                    }, 180);
+                }
+            }, 490);
+
+            aboutReturnTimer = setTimeout(() => {
+                logoBtn.classList.remove('is-logo-away');
+            }, 1000);
+
+            GlisseGlass.refresh(overlay);
+            doneBtn.classList.add('lg-surface');
+            doneBtn.dataset.lg = 'button';
+            doneBtn.dataset.lgRadius = '999';
+            GlisseGlass.attachPullable(doneBtn, {
+                holdDelay: 100,
+                maxAnchorShift: 5,
+                maxStretchX: 0.045,
+                maxStretchY: 0.14,
+                baseScale: 1.02
+            });
+            GlisseGlass.attachPullable(customizeBtn, {
+                holdDelay: 100,
+                maxAnchorShift: 6,
+                maxStretchX: 0.12,
+                maxStretchY: 0.14
+            });
+            document.querySelectorAll('#logoPickerRow .logo-pick-item').forEach((itemBtn) => {
+                GlisseGlass.attachPullable(itemBtn, {
+                    holdDelay: 95,
+                    maxAnchorShift: 6,
+                    maxStretchX: 0.18,
+                    maxStretchY: 0.18
+                });
+            });
+            GlisseGlass.refresh(overlay);
+        }
+
+        function closeAboutModal() {
+            const overlay = document.getElementById('aboutModalOverlay');
+            const logoBtn = document.getElementById('logoBtn');
+            if (!overlay.classList.contains('active') || overlay.classList.contains('closing')) return;
+            clearTimeout(aboutCloseTimer);
+            clearTimeout(aboutFlightTimer);
+            clearTimeout(aboutReturnTimer);
+            if (activeFlyingClone) {
+                activeFlyingClone.remove();
+                activeFlyingClone = null;
+            }
+            logoBtn.classList.remove('is-logo-away');
+            overlay.classList.remove('active');
+            overlay.classList.add('closing');
+            aboutCloseTimer = setTimeout(() => {
+                overlay.classList.remove('closing');
+            }, 280);
+        }
+
         function drawWheel(angle) {
             const canvas = document.getElementById('wheelCanvas');
             if (!canvas) return;
@@ -2443,8 +3119,8 @@
                 ctx.textAlign = 'right';
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#ffffff';
-                ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
-                ctx.fillText(seg.label, radius - 18, 0);
+                ctx.font = '700 13.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+                ctx.fillText(seg.label, radius - 16, 0);
                 ctx.restore();
             }
 
@@ -2521,7 +3197,7 @@
         }
 
         function openWheelModal() {
-            if (getEventRemainingMs() > 0 || getPromoEndRemainingMs() <= 0 || hasClaimedNewYearGift()) return;
+            if (isEventSeasonEnded() || getEventRemainingMs() > 0 || getPromoEndRemainingMs() <= 0 || hasClaimedNewYearGift()) return;
             const modal = document.getElementById('modal');
             const content = document.getElementById('modalContent');
             modal.classList.add('plus-theme');
@@ -2970,6 +3646,7 @@
                     <div class="sub-benefit"><span class="sub-benefit-icon">✨</span><span>Значок <b>+</b> рядом с логотипом dany.run.place</span></div>
                     <div class="sub-benefit"><span class="sub-benefit-icon">📖</span><span>Публикации только для плюс-пользователей</span></div>
                     <div class="sub-benefit"><span class="sub-benefit-icon">🧪</span><span>Ранний доступ к бета-функциям</span></div>
+                    <div class="sub-benefit"><span class="sub-benefit-icon">🎨</span><span>Возможность кастомизировать логотип сайта</span></div>
                 </div>
                 <button class="gold-btn" onclick="goToPublicationsFromModal()">Перейти к публикациям</button>
                 <button class="ghost-btn" onclick="closeModal()">Закрыть</button>
@@ -3134,6 +3811,7 @@
                         <div class="sub-benefit"><span class="sub-benefit-icon">✨</span><span>Значок <b>+</b> рядом с логотипом dany.run.place</span></div>
                         <div class="sub-benefit"><span class="sub-benefit-icon">📖</span><span>Публикации только для плюс-пользователей</span></div>
                         <div class="sub-benefit"><span class="sub-benefit-icon">🧪</span><span>Ранний доступ к бета-функциям</span></div>
+                        <div class="sub-benefit"><span class="sub-benefit-icon">🎨</span><span>Возможность кастомизировать логотип сайта</span></div>
                     </div>
                     <div class="sub-warning">
                         <span class="sub-warning-icon">⚠️</span>
@@ -3158,6 +3836,7 @@
                         <div class="sub-benefit"><span class="sub-benefit-icon">✨</span><span>Значок <b>+</b> рядом с логотипом dany.run.place</span></div>
                         <div class="sub-benefit"><span class="sub-benefit-icon">📖</span><span>Публикации только для плюс-пользователей</span></div>
                         <div class="sub-benefit"><span class="sub-benefit-icon">🧪</span><span>Ранний доступ к бета-функциям</span></div>
+                        <div class="sub-benefit"><span class="sub-benefit-icon">🎨</span><span>Возможность кастомизировать логотип сайта</span></div>
                     </div>
                     <div class="sub-tutorial">
                         <div class="sub-benefits-title">Как оформить подписку:</div>
@@ -3608,8 +4287,18 @@
             });
         });
 
-        document.querySelector('.logo').addEventListener('click', e => {
+        document.getElementById('logoBtn').addEventListener('click', e => {
             e.preventDefault();
+            logoClickCount += 1;
+            clearTimeout(logoClickTimer);
+            if (logoClickCount >= 3) {
+                logoClickCount = 0;
+                openAboutSiteModal();
+                return;
+            }
+            logoClickTimer = setTimeout(() => {
+                logoClickCount = 0;
+            }, 600);
             goToSection('about', true);
         });
 
@@ -3634,9 +4323,12 @@
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                const aboutOverlay = document.getElementById('aboutModalOverlay');
                 const historyOverlay = document.getElementById('historyModalOverlay');
                 const oddsOverlay = document.getElementById('oddsModalOverlay');
-                if (historyOverlay.classList.contains('active')) {
+                if (aboutOverlay.classList.contains('active')) {
+                    closeAboutModal();
+                } else if (historyOverlay.classList.contains('active')) {
                     closeHistoryModal();
                 } else if (oddsOverlay.classList.contains('active')) {
                     closeOddsModal();
@@ -3661,6 +4353,8 @@
 
         function init() {
             initAndNormalizeHistory();
+            trackLogoReloadCache();
+            syncFavicon();
             initBgCanvas();
             initEventSnow();
             renderSocialLinks();
@@ -3679,6 +4373,13 @@
             });
             GlisseGlass.attachPullable(document.getElementById('claimGiftBtn'), { holdDelay: 100 });
             GlisseGlass.attachPullable(document.getElementById('modalCloseBtn'), {
+                holdDelay: 95,
+                maxAnchorShift: 7,
+                maxStretchX: 0.22,
+                maxStretchY: 0.22,
+                pullRange: 60
+            });
+            GlisseGlass.attachPullable(document.getElementById('aboutCloseBtn'), {
                 holdDelay: 95,
                 maxAnchorShift: 7,
                 maxStretchX: 0.22,
@@ -3724,4 +4425,4 @@
         init();
     </script>
 </body>
-</html>
+    </html>
