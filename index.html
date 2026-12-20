@@ -28,12 +28,18 @@
             --plus-glow: rgba(255, 140, 0, 0.35);
         }
 
+        html {
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", 'Segoe UI', Roboto, sans-serif;
             background: var(--dark-bg);
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
+            overflow-x: clip;
             position: relative;
         }
 
@@ -246,6 +252,7 @@
         main {
             position: relative;
             z-index: 1;
+            width: 100%;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -253,6 +260,12 @@
             align-items: center;
             padding: 150px 20px 60px;
             text-align: center;
+            overflow-x: clip;
+        }
+
+        #about {
+            width: 100%;
+            max-width: 900px;
         }
 
         h1 {
@@ -269,29 +282,37 @@
             color: var(--text-secondary);
             margin-bottom: 18px;
             display: inline-flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            white-space: nowrap;
             gap: 0.28em;
+            line-height: 1.4;
+            min-height: 1.4em;
         }
 
         .subtitle-prefix {
             white-space: nowrap;
+            line-height: 1.4em;
         }
 
         .role-wrap {
             position: relative;
-            display: inline-block;
-            vertical-align: baseline;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
             text-align: left;
             height: 1.4em;
+            line-height: 1.4em;
             min-width: 4px;
+            flex-shrink: 0;
             overflow: visible;
         }
 
         .role-text {
             display: inline-block;
             white-space: nowrap;
+            line-height: 1.4em;
             color: #60a5fa;
             font-weight: 600;
             text-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
@@ -340,7 +361,8 @@
 
         .role-caret {
             position: absolute;
-            top: 0.14em;
+            top: 50%;
+            transform: translateY(-50%);
             left: 0;
             width: 2px;
             height: 1.06em;
@@ -369,6 +391,8 @@
             position: absolute;
             left: -42px;
             top: -78px;
+            width: 0;
+            height: 0;
             pointer-events: none;
             z-index: 5;
         }
@@ -1899,6 +1923,10 @@
                 bottom: 4px;
             }
 
+            .subtitle {
+                font-size: clamp(0.92rem, 4.4vw, 1.12rem);
+            }
+
             section { scroll-margin-top: 60px; }
 
             #event {
@@ -2021,7 +2049,7 @@
                     <span class="role-text" id="roleText">Дизайнер</span>
                     <span class="role-line is-lit" id="roleLine"></span>
                     <span class="role-caret" id="roleCaret"></span>
-                    <canvas class="role-dust-canvas" id="roleDustCanvas" aria-hidden="true"></canvas>
+                    <canvas class="role-dust-canvas" id="roleDustCanvas" width="0" height="0" aria-hidden="true"></canvas>
                 </span>
             </p>
             <p class="description">
@@ -2657,9 +2685,9 @@
                 sampleC.height = h + 14;
                 const sctx = sampleC.getContext('2d');
                 sctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-                sctx.textBaseline = 'top';
+                sctx.textBaseline = 'middle';
                 sctx.fillStyle = '#60a5fa';
-                sctx.fillText(word, 0, 2);
+                sctx.fillText(word, 0, h / 2);
 
                 const lineY = Math.min(sampleC.height - 4, h - 1);
                 sctx.fillStyle = '#3b82f6';
@@ -2749,6 +2777,10 @@
                         dustRaf = requestAnimationFrame(tickDust);
                     } else {
                         dctx.clearRect(0, 0, cw, ch);
+                        dustCanvas.style.width = '0px';
+                        dustCanvas.style.height = '0px';
+                        dustCanvas.width = 0;
+                        dustCanvas.height = 0;
                         textEl.textContent = '';
                         textEl.style.webkitMaskImage = '';
                         textEl.style.maskImage = '';
