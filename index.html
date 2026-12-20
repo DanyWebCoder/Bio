@@ -264,47 +264,112 @@
         }
 
         .subtitle {
-            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-size: clamp(1.08rem, 2.5vw, 1.5rem);
             color: var(--text-secondary);
-            margin-bottom: 16px;
+            margin-bottom: 18px;
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.28em;
         }
 
-        .highlight {
+        .subtitle-prefix {
+            white-space: nowrap;
+        }
+
+        .role-wrap {
             position: relative;
             display: inline-block;
-            color: var(--text-secondary);
+            vertical-align: baseline;
+            text-align: left;
+            height: 1.4em;
+            min-width: 4px;
+            overflow: visible;
         }
 
-        .highlight::after {
-            content: '';
+        .role-text {
+            display: inline-block;
+            white-space: nowrap;
+            color: #60a5fa;
+            font-weight: 600;
+            text-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+            will-change: opacity;
+        }
+
+        .role-char {
+            display: inline-block;
+            animation: roleCharIn 0.22s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+        }
+
+        .role-char-space {
+            white-space: pre;
+        }
+
+        @keyframes roleCharIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px) scale(0.88);
+                filter: blur(2.5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .role-line {
             position: absolute;
             left: 0;
-            bottom: -6px;
+            bottom: 0.04em;
             height: 2px;
-            width: 100%;
+            width: 0;
             border-radius: 2px;
-            background: var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-            transform: scaleX(0);
-            transform-origin: left center;
+            background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 60%, #93c5fd 100%);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s ease;
         }
 
-        .reveal.is-revealed .highlight {
-            animation: highlightColor 0.9s ease 0.35s both;
+        .role-line.is-lit {
+            opacity: 1;
         }
 
-        .reveal.is-revealed .highlight::after {
-            animation: underlineGrow 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+        .role-caret {
+            position: absolute;
+            top: 0.14em;
+            left: 0;
+            width: 2px;
+            height: 1.06em;
+            border-radius: 2px;
+            background: #93c5fd;
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
         }
 
-        @keyframes highlightColor {
-            from { color: var(--text-secondary); text-shadow: 0 0 0 transparent; }
-            to { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
+        .role-caret.is-visible {
+            opacity: 1;
         }
 
-        @keyframes underlineGrow {
-            from { transform: scaleX(0); }
-            to { transform: scaleX(1); }
+        .role-caret.is-blinking {
+            animation: caretBlink 0.72s ease-in-out infinite;
+        }
+
+        @keyframes caretBlink {
+            0%, 45% { opacity: 1; }
+            55%, 100% { opacity: 0.12; }
+        }
+
+        .role-dust-canvas {
+            position: absolute;
+            left: -42px;
+            top: -78px;
+            pointer-events: none;
+            z-index: 5;
         }
 
         .description {
@@ -1205,8 +1270,8 @@
         }
 
         .about-logo-target {
-            width: 80px;
-            height: 80px;
+            width: 74px;
+            height: 74px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1230,8 +1295,8 @@
         }
 
         .about-logo-target img {
-            width: 92px;
-            height: 92px;
+            width: 74px;
+            height: 74px;
             object-fit: contain;
             pointer-events: none;
         }
@@ -1305,8 +1370,8 @@
         }
 
         .logo-pick-item img {
-            width: 34px;
-            height: 34px;
+            width: 28px;
+            height: 28px;
             object-fit: contain;
             pointer-events: none;
         }
@@ -1949,7 +2014,15 @@
     <main>
         <div id="about" class="reveal is-revealed">
             <h1>Добро пожаловать в<br>мое цифровое пространство</h1>
-            <p class="subtitle">Я Dany - <span class="highlight">Дизайнер & Вайбкодер</span></p>
+            <p class="subtitle">
+                <span class="subtitle-prefix">Я Dany -</span>
+                <span class="role-wrap" id="roleWrap">
+                    <span class="role-text" id="roleText">Дизайнер</span>
+                    <span class="role-line is-lit" id="roleLine"></span>
+                    <span class="role-caret" id="roleCaret"></span>
+                    <canvas class="role-dust-canvas" id="roleDustCanvas" aria-hidden="true"></canvas>
+                </span>
+            </p>
             <p class="description">
                 Создаю сайты и приложения, которые выглядят современно, которые работают быстро и решают реальные задачи. Прорабатываю интерфейс, логику и детали, а нейросети использую как инструмент, чтобы быстрее превращать идеи в полноценные цифровые продукты.
             </p>
@@ -2346,6 +2419,8 @@
         const EVENT_DEBUG_DAYS = null;
         const EVENT_DEBUG_END_DAYS = null;
         const EVENT_HARD_END = new Date(2027, 0, 18, 23, 59, 59).getTime();
+        const ROLE_HOLD_MS = 3500;
+        const ROLES = ['Дизайнер', 'Вайбкодер', 'Промпт-инженер'];
 
         const CONFIG = {
             publications: [
@@ -2440,6 +2515,316 @@
             });
             const pickerImg = document.getElementById('pickerDefaultImg');
             if (pickerImg) pickerImg.src = src;
+
+            const img = new Image();
+            img.onload = () => {
+                try {
+                    const w = img.naturalWidth || img.width;
+                    const h = img.naturalHeight || img.height;
+                    if (!w || !h) return;
+                    const scan = document.createElement('canvas');
+                    scan.width = w;
+                    scan.height = h;
+                    const sctx = scan.getContext('2d');
+                    sctx.drawImage(img, 0, 0);
+                    const data = sctx.getImageData(0, 0, w, h).data;
+                    let minX = w, minY = h, maxX = -1, maxY = -1;
+                    for (let y = 0; y < h; y++) {
+                        for (let x = 0; x < w; x++) {
+                            if (data[(y * w + x) * 4 + 3] > 16) {
+                                if (x < minX) minX = x;
+                                if (y < minY) minY = y;
+                                if (x > maxX) maxX = x;
+                                if (y > maxY) maxY = y;
+                            }
+                        }
+                    }
+                    if (maxX <= minX || maxY <= minY) return;
+                    const cw = maxX - minX + 1;
+                    const ch = maxY - minY + 1;
+                    const size = 64;
+                    const out = document.createElement('canvas');
+                    out.width = size;
+                    out.height = size;
+                    const octx = out.getContext('2d');
+                    const scale = Math.min(size / cw, size / ch);
+                    const dw = cw * scale;
+                    const dh = ch * scale;
+                    octx.imageSmoothingEnabled = true;
+                    octx.imageSmoothingQuality = 'high';
+                    octx.drawImage(scan, minX, minY, cw, ch, (size - dw) / 2, (size - dh) / 2, dw, dh);
+                    const croppedUrl = out.toDataURL('image/png');
+                    document.querySelectorAll('link[rel="icon"]').forEach((lnk) => {
+                        lnk.setAttribute('href', croppedUrl);
+                    });
+                } catch (_) {}
+            };
+            img.src = src;
+        }
+
+        function initRoleAnimator() {
+            const wrap = document.getElementById('roleWrap');
+            const textEl = document.getElementById('roleText');
+            const lineEl = document.getElementById('roleLine');
+            const caretEl = document.getElementById('roleCaret');
+            const dustCanvas = document.getElementById('roleDustCanvas');
+            if (!wrap || !textEl || !lineEl || !caretEl || !dustCanvas) return;
+
+            const dctx = dustCanvas.getContext('2d');
+            let roleIdx = 0;
+            let holdTimer = null;
+            let typeTimer = null;
+            let pauseTimer = null;
+            let dustRaf = 0;
+            let smoothRaf = 0;
+            let isRoleInView = true;
+
+            let curW = 0;
+            let targetW = 0;
+            let trackSpeed = 18;
+            let syncLineAndCaret = true;
+            let lastSmoothT = performance.now();
+
+            const roleObs = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    isRoleInView = entry.isIntersecting;
+                }
+            }, { threshold: 0 });
+            roleObs.observe(wrap);
+
+            function syncInitialWidth() {
+                const w = textEl.offsetWidth;
+                curW = w;
+                targetW = w;
+                wrap.style.width = `${w}px`;
+                lineEl.style.width = `${w}px`;
+                lineEl.classList.add('is-lit');
+                caretEl.style.left = `${w + 2}px`;
+            }
+
+            function startSmoothTrack(speed, withLineAndCaret) {
+                trackSpeed = speed;
+                syncLineAndCaret = withLineAndCaret;
+                if (smoothRaf) return;
+                lastSmoothT = performance.now();
+                function tickSmooth(now) {
+                    const dt = Math.min(0.05, Math.max(0.001, (now - lastSmoothT) / 1000));
+                    lastSmoothT = now;
+                    const k = 1 - Math.exp(-trackSpeed * dt);
+                    curW += (targetW - curW) * k;
+                    if (Math.abs(targetW - curW) < 0.25) {
+                        curW = targetW;
+                    }
+                    wrap.style.width = `${Math.max(4, curW).toFixed(2)}px`;
+                    if (syncLineAndCaret) {
+                        lineEl.style.width = `${Math.max(0, curW).toFixed(2)}px`;
+                        caretEl.style.left = `${Math.max(0, curW + 2).toFixed(2)}px`;
+                    }
+                    if (smoothRaf) {
+                        smoothRaf = requestAnimationFrame(tickSmooth);
+                    }
+                }
+                smoothRaf = requestAnimationFrame(tickSmooth);
+            }
+
+            function stopSmoothTrack() {
+                if (smoothRaf) {
+                    cancelAnimationFrame(smoothRaf);
+                    smoothRaf = 0;
+                }
+            }
+
+            function scheduleNextDissolve() {
+                clearTimeout(holdTimer);
+                holdTimer = setTimeout(() => {
+                    if (document.hidden || !isRoleInView) {
+                        scheduleNextDissolve();
+                        return;
+                    }
+                    runThanosDissolve();
+                }, ROLE_HOLD_MS);
+            }
+
+            function runThanosDissolve() {
+                const word = ROLES[roleIdx];
+                const cs = getComputedStyle(textEl);
+                const w = Math.max(10, Math.ceil(textEl.offsetWidth));
+                const h = Math.max(16, Math.ceil(textEl.offsetHeight));
+
+                const sampleC = document.createElement('canvas');
+                sampleC.width = w + 6;
+                sampleC.height = h + 14;
+                const sctx = sampleC.getContext('2d');
+                sctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+                sctx.textBaseline = 'top';
+                sctx.fillStyle = '#60a5fa';
+                sctx.fillText(word, 0, 2);
+
+                const lineY = Math.min(sampleC.height - 4, h - 1);
+                sctx.fillStyle = '#3b82f6';
+                sctx.fillRect(0, lineY, w, 2.5);
+
+                const imgData = sctx.getImageData(0, 0, sampleC.width, sampleC.height).data;
+                const particles = [];
+                const colors = ['#3b82f6', '#60a5fa', '#93c5fd', '#dbeafe'];
+                const step = w > 180 ? 3 : 2;
+
+                for (let py = 0; py < sampleC.height; py += step) {
+                    for (let px = 0; px < sampleC.width; px += step) {
+                        const alpha = imgData[(py * sampleC.width + px) * 4 + 3];
+                        if (alpha > 55) {
+                            const fracX = px / Math.max(1, w);
+                            particles.push({
+                                x: 42 + px,
+                                y: 78 + py,
+                                vx: (Math.random() - 0.25) * 1.15,
+                                vy: -(0.75 + Math.random() * 1.65),
+                                delay: fracX * 0.42 + Math.random() * 0.14,
+                                life: 0.48 + Math.random() * 0.34,
+                                size: 1.15 + Math.random() * 1.45,
+                                color: colors[Math.floor(Math.random() * colors.length)]
+                            });
+                        }
+                    }
+                }
+
+                const padX = 42;
+                const padTop = 78;
+                const padBot = 24;
+                const cw = w + padX * 2;
+                const ch = h + padTop + padBot;
+                const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+
+                dustCanvas.style.width = `${cw}px`;
+                dustCanvas.style.height = `${ch}px`;
+                dustCanvas.width = Math.round(cw * dpr);
+                dustCanvas.height = Math.round(ch * dpr);
+                dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const startT = performance.now();
+                const totalDuration = 980;
+                const waveDuration = 460;
+
+                function tickDust(now) {
+                    const elapsedSec = (now - startT) / 1000;
+                    const wavePct = Math.min(118, (elapsedSec / (waveDuration / 1000)) * 114 - 4);
+                    const mask = `linear-gradient(to right, transparent ${(wavePct - 14).toFixed(1)}%, black ${(wavePct + 4).toFixed(1)}%)`;
+
+                    textEl.style.webkitMaskImage = mask;
+                    textEl.style.maskImage = mask;
+                    lineEl.style.webkitMaskImage = mask;
+                    lineEl.style.maskImage = mask;
+
+                    if (wavePct >= 114) {
+                        textEl.style.opacity = '0';
+                        lineEl.classList.remove('is-lit');
+                    }
+
+                    dctx.clearRect(0, 0, cw, ch);
+                    let anyAlive = false;
+
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        if (elapsedSec < p.delay) {
+                            anyAlive = true;
+                            continue;
+                        }
+                        const age = elapsedSec - p.delay;
+                        if (age > p.life) continue;
+                        anyAlive = true;
+
+                        const prog = age / p.life;
+                        const px = p.x + p.vx * (age * 52) + Math.sin(age * 8 + i) * 1.4;
+                        const py = p.y + p.vy * (age * 56) - age * age * 28;
+                        const a = Math.max(0, 1 - Math.pow(prog, 1.35));
+
+                        dctx.globalAlpha = a;
+                        dctx.fillStyle = p.color;
+                        dctx.fillRect(px, py, p.size, p.size);
+                    }
+                    dctx.globalAlpha = 1;
+
+                    if (now - startT < totalDuration && anyAlive) {
+                        dustRaf = requestAnimationFrame(tickDust);
+                    } else {
+                        dctx.clearRect(0, 0, cw, ch);
+                        textEl.textContent = '';
+                        textEl.style.webkitMaskImage = '';
+                        textEl.style.maskImage = '';
+                        textEl.style.opacity = '1';
+                        lineEl.style.webkitMaskImage = '';
+                        lineEl.style.maskImage = '';
+                        lineEl.style.width = '0px';
+
+                        curW = wrap.offsetWidth;
+                        targetW = 4;
+                        caretEl.style.left = '0px';
+                        caretEl.classList.add('is-visible', 'is-blinking');
+
+                        roleIdx = (roleIdx + 1) % ROLES.length;
+                        beginCaretAndType(ROLES[roleIdx]);
+                    }
+                }
+
+                dustRaf = requestAnimationFrame(tickDust);
+            }
+
+            function beginCaretAndType(nextWord) {
+                startSmoothTrack(9, false);
+                clearTimeout(pauseTimer);
+                pauseTimer = setTimeout(() => {
+                    stopSmoothTrack();
+                    curW = 4;
+                    targetW = 4;
+                    wrap.style.width = '4px';
+                    caretEl.classList.remove('is-blinking');
+                    typeWord(nextWord);
+                }, 520);
+            }
+
+            function typeWord(word) {
+                textEl.textContent = '';
+                textEl.style.opacity = '1';
+                curW = 0;
+                targetW = 0;
+                lineEl.classList.add('is-lit');
+                startSmoothTrack(18, true);
+
+                let idx = 0;
+                const charDelay = 56;
+
+                function addNextChar() {
+                    if (idx < word.length) {
+                        const ch = word[idx];
+                        const sp = document.createElement('span');
+                        sp.className = ch === ' ' ? 'role-char role-char-space' : 'role-char';
+                        sp.textContent = ch;
+                        textEl.appendChild(sp);
+                        targetW = textEl.offsetWidth;
+                        idx += 1;
+                        typeTimer = setTimeout(addNextChar, charDelay);
+                    } else {
+                        targetW = textEl.offsetWidth;
+                        caretEl.classList.add('is-blinking');
+                        pauseTimer = setTimeout(() => {
+                            caretEl.classList.remove('is-visible', 'is-blinking');
+                            stopSmoothTrack();
+                            curW = textEl.offsetWidth;
+                            targetW = curW;
+                            wrap.style.width = `${curW}px`;
+                            lineEl.style.width = `${curW}px`;
+                            scheduleNextDissolve();
+                        }, 360);
+                    }
+                }
+
+                addNextChar();
+            }
+
+            requestAnimationFrame(() => {
+                syncInitialWidth();
+                scheduleNextDissolve();
+            });
         }
 
         function getEffectiveLogoId() {
@@ -4357,6 +4742,7 @@
             syncFavicon();
             initBgCanvas();
             initEventSnow();
+            initRoleAnimator();
             renderSocialLinks();
             updatePlusUI();
             updateEventState();
@@ -4425,4 +4811,4 @@
         init();
     </script>
 </body>
-    </html>
+</html>
