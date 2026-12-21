@@ -4,12 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="A-GBzUlL4xZQ8wQtiHQaMuMEtuk7rPb2hOKOWTmog34" />
-    <meta name="description" content="Моё цифровое пространство - публикации, проекты и связь со мной в одном месте.">
+    <meta name="description" content="Dany.run.place — цифровое пространство разработчика Dany. Современные сайты, проекты, публикации, сезонные события и связь со мной в одном месте.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://dany.run.place/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Dany.run.place">
+    <meta property="og:title" content="Dany's сайт-хаб">
+    <meta property="og:description" content="Dany.run.place — цифровое пространство разработчика Dany. Современные сайты, проекты, публикации, сезонные события и связь со мной в одном месте.">
+    <meta property="og:url" content="https://dany.run.place/">
+    <meta property="og:image" content="https://dany.run.place/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dany's сайт-хаб">
+    <meta name="twitter:description" content="Dany.run.place — цифровое пространство разработчика Dany. Современные сайты, проекты, публикации, сезонные события и связь со мной в одном месте.">
+    <meta name="twitter:image" content="https://dany.run.place/logo.png">
     <title>Dany's сайт-хаб</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="./logo.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="./logo.png">
-    <link rel="apple-touch-icon" href="./logo.png">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="shortcut icon" type="image/png" href="/logo.png">
+    <link rel="apple-touch-icon" href="/logo.png">
     <link rel="stylesheet" href="./design.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Dany.run.place",
+        "url": "https://dany.run.place/",
+        "description": "Dany.run.place — цифровое пространство разработчика Dany. Современные сайты, проекты, публикации, сезонные события и связь со мной в одном месте."
+    }
+    </script>
     <style>
         * {
             margin: 0;
@@ -1759,6 +1781,26 @@
         }
 
         .sub-warning-icon { flex-shrink: 0; font-size: 1.05rem; }
+
+        .sub-support {
+            padding: 12px 13px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.24);
+            border-radius: 14px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.82rem;
+            line-height: 1.48;
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .sub-support-icon { flex-shrink: 0; font-size: 1.05rem; }
+        .sub-support-body { flex-grow: 1; }
+        .sub-support-body b { color: var(--text-primary); }
+        .sub-support .sub-step-btn { margin-top: 9px; }
+
         .sub-benefits { margin-top: 12px; }
         .sub-benefits-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 8px; }
 
@@ -2044,8 +2086,8 @@
         <div id="about" class="reveal is-revealed">
             <h1>Добро пожаловать в<br>мое цифровое пространство</h1>
             <p class="subtitle">
-                <span class="subtitle-prefix">Я Dany -</span>
-                <span class="role-wrap" id="roleWrap">
+                <span class="subtitle-prefix" data-nosnippet>Я Dany -</span>
+                <span class="role-wrap" id="roleWrap" data-nosnippet>
                     <span class="role-text" id="roleText">Дизайнер</span>
                     <span class="role-line is-lit" id="roleLine"></span>
                     <span class="role-caret" id="roleCaret"></span>
@@ -2317,7 +2359,7 @@
         </div>
     </footer>
 
-    <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-overlay" id="modalOverlay" data-nosnippet onclick="if(event.target===this) closeModal()">
         <div class="modal" id="modal">
             <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
             <button class="modal-close lg-surface" id="modalCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeModal()" aria-label="Закрыть"><span>✕</span></button>
@@ -2327,7 +2369,7 @@
         </div>
     </div>
 
-    <div class="modal-overlay about-overlay" id="aboutModalOverlay">
+    <div class="modal-overlay about-overlay" id="aboutModalOverlay" data-nosnippet>
         <div class="modal modal-about" id="aboutModal">
             <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
             <button class="modal-close lg-surface" id="aboutCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeAboutModal()" aria-label="Закрыть"><span>✕</span></button>
@@ -2389,7 +2431,7 @@
         </div>
     </div>
 
-    <div class="modal-overlay odds-overlay" id="oddsModalOverlay" onclick="if(event.target===this) closeOddsModal()">
+    <div class="modal-overlay odds-overlay" id="oddsModalOverlay" data-nosnippet onclick="if(event.target===this) closeOddsModal()">
         <div class="modal modal-odds plus-theme" id="oddsModal">
             <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
             <button class="modal-close lg-surface" id="oddsCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeOddsModal()" aria-label="Закрыть"><span>✕</span></button>
@@ -2428,7 +2470,7 @@
         </div>
     </div>
 
-    <div class="modal-overlay history-overlay" id="historyModalOverlay" onclick="if(event.target===this) closeHistoryModal()">
+    <div class="modal-overlay history-overlay" id="historyModalOverlay" data-nosnippet onclick="if(event.target===this) closeHistoryModal()">
         <div class="modal modal-history plus-theme" id="historyModal">
             <div class="lg-modal-bg lg-surface" data-lg="card" data-lg-radius="26"></div>
             <button class="modal-close lg-surface" id="historyCloseBtn" data-lg="button" data-lg-radius="999" onclick="closeHistoryModal()" aria-label="Закрыть"><span>✕</span></button>
@@ -2469,7 +2511,8 @@
                 { date: '15-12-2026 15:02', title: 'Новая функция для обладателей подписки плюс', excerpt: 'Добавлена возможность кастомизировать логотип на эмодзи, пока только 5 на выбор. Чтобы изменить логотип нажмите 3 раза по логотипу dany.run.place и выберите логотип.' }
             ],
             socialLinks: [
-                { icon: '✈️', name: 'Telegram Channel', url: 'https://t.me/DanyNet' }
+                { icon: '✈️', name: 'Telegram Channel', url: 'https://t.me/DanyNet' },
+                { icon: '💭', name: 'ЛС', url: 'https://t.me/DanyNet?direct' }
             ]
         };
 
@@ -2538,57 +2581,8 @@
         }
 
         function syncFavicon() {
-            const src = getLogoSrc();
-            document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((lnk) => {
-                lnk.setAttribute('href', src);
-            });
             const pickerImg = document.getElementById('pickerDefaultImg');
-            if (pickerImg) pickerImg.src = src;
-
-            const img = new Image();
-            img.onload = () => {
-                try {
-                    const w = img.naturalWidth || img.width;
-                    const h = img.naturalHeight || img.height;
-                    if (!w || !h) return;
-                    const scan = document.createElement('canvas');
-                    scan.width = w;
-                    scan.height = h;
-                    const sctx = scan.getContext('2d');
-                    sctx.drawImage(img, 0, 0);
-                    const data = sctx.getImageData(0, 0, w, h).data;
-                    let minX = w, minY = h, maxX = -1, maxY = -1;
-                    for (let y = 0; y < h; y++) {
-                        for (let x = 0; x < w; x++) {
-                            if (data[(y * w + x) * 4 + 3] > 16) {
-                                if (x < minX) minX = x;
-                                if (y < minY) minY = y;
-                                if (x > maxX) maxX = x;
-                                if (y > maxY) maxY = y;
-                            }
-                        }
-                    }
-                    if (maxX <= minX || maxY <= minY) return;
-                    const cw = maxX - minX + 1;
-                    const ch = maxY - minY + 1;
-                    const size = 64;
-                    const out = document.createElement('canvas');
-                    out.width = size;
-                    out.height = size;
-                    const octx = out.getContext('2d');
-                    const scale = Math.min(size / cw, size / ch);
-                    const dw = cw * scale;
-                    const dh = ch * scale;
-                    octx.imageSmoothingEnabled = true;
-                    octx.imageSmoothingQuality = 'high';
-                    octx.drawImage(scan, minX, minY, cw, ch, (size - dw) / 2, (size - dh) / 2, dw, dh);
-                    const croppedUrl = out.toDataURL('image/png');
-                    document.querySelectorAll('link[rel="icon"]').forEach((lnk) => {
-                        lnk.setAttribute('href', croppedUrl);
-                    });
-                } catch (_) {}
-            };
-            img.src = src;
+            if (pickerImg) pickerImg.src = getLogoSrc();
         }
 
         function initRoleAnimator() {
@@ -4205,6 +4199,15 @@
             modal.classList.add('plus-theme');
 
             const status = getPlusStatus();
+            const supportHtml = `
+                <div class="sub-support">
+                    <span class="sub-support-icon">💭</span>
+                    <div class="sub-support-body">
+                        Если вы действительно <b>случайно</b> потеряли подписку или кэш сбросился не по вашей вине, вы можете сообщить об этом в поддержку, предоставив видео с текущей датой и сайтом <b>dany.run.place</b> с демонстрацией того, что подписки нет.
+                        <br><a href="${TG_DM_URL}" target="_blank" rel="noopener noreferrer" class="sub-step-btn">Написать в поддержку →</a>
+                    </div>
+                </div>
+            `;
 
             if (status) {
                 const expiryDate = new Date(status.expiry);
@@ -4235,6 +4238,7 @@
                         <span class="sub-warning-icon">⚠️</span>
                         <span>Звёзды не возвращаются, если вы специально сбросили кэш браузера или вам просто не понравилось.</span>
                     </div>
+                    ${supportHtml}
                     <button class="gold-btn" onclick="goToPublicationsFromModal()" style="margin-top: 14px;">Перейти к публикациям</button>
                     <button class="ghost-btn" onclick="openHistoryModal()">История активаций</button>
                     <button class="ghost-btn" onclick="closeModal()">Закрыть</button>
@@ -4262,20 +4266,20 @@
                             <div class="sub-step-num">1</div>
                             <div class="sub-step-text">
                                 <b>Отправьте ровно 20 звёзд</b> на это сообщение в Telegram-канале.
-                                <br><a href="${TG_CHANNEL_URL}" target="_blank" class="sub-step-btn">Перейти в канал →</a>
+                                <br><a href="${TG_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="sub-step-btn">Перейти в канал →</a>
                             </div>
                         </div>
                         <div class="sub-step">
                             <div class="sub-step-num">2</div>
                             <div class="sub-step-text">
                                 <b>Как только вы отправили</b> - напишите мне в ЛС.
-                                <br><a href="${TG_DM_URL}" target="_blank" class="sub-step-btn">Написать в ЛС →</a>
+                                <br><a href="${TG_DM_URL}" target="_blank" rel="noopener noreferrer" class="sub-step-btn">Написать в ЛС →</a>
                             </div>
                         </div>
                         <div class="sub-step">
                             <div class="sub-step-num">3</div>
                             <div class="sub-step-text">
-                                <b>Вам выдадут подарочную ссылку</b>. Активируйте её на сайте и обязательно отправьте скриншот того, что подписка активирована - это защита от жуликов, которые могут публиковать ссылки где угодно.
+                                <b>Вам выдадут подарочную ссылку</b>. Активируйте её на сайте. Желательно записать видео или сделать скриншот активации подписки с текущей датой - это может пригодиться в будущем.
                             </div>
                         </div>
                     </div>
@@ -4283,6 +4287,7 @@
                         <span class="sub-warning-icon">⚠️</span>
                         <span>Звёзды не возвращаются, если вы специально сбросили кэш браузера или вам просто не понравилось.</span>
                     </div>
+                    ${supportHtml}
                     <button class="ghost-btn" onclick="openHistoryModal()">История активаций</button>
                     <button class="ghost-btn" onclick="closeModal()">Закрыть</button>
                 `;
